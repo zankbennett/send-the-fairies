@@ -126,7 +126,7 @@ function manBuild(c,x,y,s,p,near){c.save();c.translate(x,y);c.scale(s,s);const H
   if(p<1){const T=Math.min(485,H+70);for(const d of[-1,1])line(c,[[d*112,0],[d*112,-T]],'#5d6478',7);for(let h=60;h<T;h+=62){line(c,[[-118,-h],[118,-h]],'#8a8fa0',5);line(c,[[-112,-h],[112,-h+62]],'#5d647888',3)}for(const d of[-1,1])if(near)burner(c,d*74,-Math.floor((T-20)/62)*62+2,.55,d+3,1,.4,{top:'#ff8a2e'})}c.restore()}
 let manDim=false;
 /* where he can be seen from: everywhere with a horizon */
-const NOMAN=new Set(['man','embers','spare','temple','bunker','warehouse','airport','mart','office','void','moon','cheese','sea','cloud','exodus','gas','mirror','dust']);
+const NOMAN=new Set(['man','embers','jumbo','spare','temple','bunker','warehouse','airport','mart','office','void','moon','cheese','sea','cloud','exodus','gas','mirror','dust']);
 function horizon(c){if(S.in||NOMAN.has(S.art))return;const p=mode==='hunt'&&RUN?RUN.stop/RUN.total:si/(STAGES.length-1);c.save();c.globalAlpha=.8;manBuild(c,1548,GROUND+2,.36,p);c.restore()}
 
 const arrive=()=>mode!=='hunt'||!RUN||S.id==='man'?null:[S.name,twistOn(S.id)?TWISTS[RUN.cur.twist].n+'. '+TWISTS[RUN.cur.twist].p:S.shots+' things to fling. '+(S.fresh.length?'New toy: '+LINEUP[S.fresh[0]].name+' '+LINEUP[S.fresh[0]].trick+'.':line1('arrive'))];

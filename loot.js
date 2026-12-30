@@ -77,6 +77,7 @@ rheart|A|heart|A big metal heart|It's not THEIR heart. Theirs is legally distinc
 worrier|B|totem|A golden warrior head|It's got lasers. It judges people. It judged you.
 arcade|M|cabinet|An arcade cabinet|It costs one dignity. You're out of credit.
 chapel|B|chapel|A wedding chapel|You've married four people. One's the goat.
+jumbo|B|airstairs|A staircase to a jumbo jet|There's no jet. People still queue.
 milehigh|B|plane|A slice of a jumbo jet|First class. You have to turn left at the goat.
 cloud|A|cloud|A private cloud|Do you have cloud storage? You do now.
 ice|M|throne|An ice throne|You didn't ask for a throne. You didn't say no.
