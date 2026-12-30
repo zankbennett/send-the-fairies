@@ -6,7 +6,7 @@ const TITLES=['EAT, PRAY, RAVE','WAR AND PLUR','BASS & PREJUDICE','GREAT EXPECTO
 const NOTES=['MINE. -DAVE','EGGS (BAD)','NO.','HUMMUS 2019','KEEP OUT DEREK'];
 const BOXY=new Set('wood truss crate hay book concrete speaker fridge canopy couch cooler ramp suitcase cake desk copier cheddar pew ice cot'.split(' '));
 const NOSHADE=new Set('wall sub float net gond cloudp blanket shroom'.split(' '));
-const AIRY=new Set(['chandelier','swan','coupe','magnum','ringy','knot','mug','marsh','goldloo','piano','tutu','wireheart','wagon','mask','toaster','pellet']);
+const AIRY=new Set(['chandelier','swan','coupe','magnum','ringy','knot','mug','marsh','goldloo','piano','tutu','wireheart','wagon','mask','toaster','pellet','charred']);
 function under(c,b){if(AIRY.has(b.type))return; // soft shadow behind a piece, and where it meets the ground
   const{w,h,type:T}=b;if(NOSHADE.has(T))return;c.globalAlpha=.2;
   if(ROUND[T]||T==='duck')circ(c,5,7,w/2,'#0d0418');else if(T==='tent'||T==='tri')poly(c,[[-w/2+6,h/3+6],[6,-h*.66+8],[w/2+6,h/3+6]],'#0d0418');else rr(c,-w/2+5,-h/2+7,w,h,6,'#0d0418');c.globalAlpha=1}
