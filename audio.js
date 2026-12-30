@@ -78,8 +78,8 @@ const Sound=(()=>{
     fx(k,p=1,m){if(!ok())return;const t=ac.currentTime,j=.9+Math.random()*.2;
       if(m){const v=Math.min(.3,.05*p+(k==='smash'?.15:0));
         if(m==='glass'||m==='ice'||m==='mirror'||m==='crystal'||m==='jug'){for(let i=0;i<(k==='smash'?6:2);i++)tone('sine',(2100+Math.random()*2600)*j,t+i*.035,.16,v*.35,delay);if(k==='hit')return}
-        else if(m==='truss'||m==='keg'||m==='fridge'||m==='bike'||m==='tri'||m==='gong'){for(const f of[410,667,1130])tone('triangle',f*j,t,.22,v*.35,master)}
-        else if(m==='duck'||m==='pillow'||m==='cake'||m==='gum'||m==='cheddar'){const o=tone('sine',(m==='duck'?900:300)*j,t,.16,v*.8,master);o.frequency.exponentialRampToValueAtTime((m==='duck'?1500:140)*j,t+.12)}
+        else if(m==='truss'||m==='steel'||m==='anvil'||m==='safe'||m==='tub'||m==='keg'||m==='fridge'||m==='bike'||m==='tri'||m==='gong'){for(const f of[410,667,1130])tone('triangle',f*j,t,.22,v*.35,master)}
+        else if(m==='duck'||m==='jelly'||m==='fur'||m==='flamingo'||m==='pillow'||m==='cake'||m==='gum'||m==='cheddar'){const o=tone('sine',(m==='duck'?900:300)*j,t,.16,v*.8,master);o.frequency.exponentialRampToValueAtTime((m==='duck'?1500:140)*j,t+.12)}
         else if(['wood','book','crate','pew','desk','plank','boot','suitcase'].includes(m)){const o=tone('triangle',230*j,t,.1,v,master);o.frequency.exponentialRampToValueAtTime(95,t+.08)}}
       if(k==='yelp'){const o=tone('sawtooth',(260+p*22)*j,t,.26,.1,master,1500);o.frequency.exponentialRampToValueAtTime((620+p*30)*j,t+.14)}
       if(k==='ding'){tone('sine',1320*j,t,.5,.2,delay);tone('sine',1980*j,t+.04,.4,.12,delay)}
