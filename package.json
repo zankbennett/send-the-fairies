@@ -1,0 +1,12 @@
+{
+  "name": "send-the-fairies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A slingshot game about a week in the dust. Adults only.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "check": "node check.js",
+    "build": "node check.js && node build.js",
+    "deploy": "npm run build && npx -y firebase-tools@latest deploy --only hosting"
+  }
+}

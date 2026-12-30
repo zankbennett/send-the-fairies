@@ -1,0 +1,12 @@
+# built
+dist/
+send-the-fairies.html
+# local only: old versions and rendered songs
+old/
+music/
+.claude/
+.firebase/
+node_modules/
+*.log
+.DS_Store
+.env*
