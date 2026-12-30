@@ -77,7 +77,7 @@ swing:{still(c,v){sky(c,v,[[0,'#3f7fe0'],[.55,'#ffb38a'],[1,'#ffe6b0']]);hills(c
 rheart:{still(c,v){sky(c,v,[[0,'#4b5bb8'],[.45,'#ff8f8a'],[.8,'#ffd98a'],[1,'#fff0c0']]);glow(c,590,640,520,'#fff0b0',1);circ(c,590,690,120,'#fff6d0');hills(c,v,752,50,'#8a5a7a',744,260);playa(c,v,'#e9b98a','#9a6450');},
  live(c,v,t,b){const hit=Math.pow(1-b%1,2);
    heartCar(c,594,GROUND-2,1.06,t,b);
-   bub(c,cyc(t,4.2,['Sunrise set! It is 11 a.m.','This coat cost more than the bus.','I do not dance. I shimmer.','We are not posing. We are pausing.','Careful, that is vintage faux yak.','Has anyone seen my other chandelier?','My stylist has a stylist.','You cannot sit with us. You cannot sit in this at all.','The ladder is for hot people. The bus is for LOOKING at.']),1120,300,17)}}};
+   bub(c,cyc(t,4.2,['Sunrise set! It is 11 a.m.','This coat cost more than the bus.','I do not dance. I shimmer.','We are not posing. We are pausing.','Careful, that is vintage faux yak.','Has anyone seen my other chandelier?','My stylist has a stylist.','You cannot sit with us. You cannot sit in this at all.','The ladder is full. The bus is for LOOKING at.']),1120,300,17)}}};
 /* Frankly overdressed */
 function fancy(c,x,y,s,t,n,beat){c.save();c.translate(x,y);c.scale(n%2?-s:s,s);const S=SK[n%5],K=['#e8b93e','#ff3f9c','#2fb7a8','#7a4bd0','#f3f0ff','#d4283c'][n%6],m=n%6,h=Math.sin(beat*Math.PI+n)*4,up=Math.abs(Math.sin((beat+n*.2)*Math.PI))*5,L=(p,k,w)=>{line(c,p,INK,w+3);line(c,p,k,w)},wv=Math.sin(t*3+n)*5;
   c.translate(h*.5,-up*.6);
@@ -115,5 +115,5 @@ STAGES.push(
  build(a){a.hang('tiedcouch',985,60,360,124,58);a.hang('tiedcouch',1345,60,330,124,58);let y=fr(a,'wood',[910,1060],0,108);a.k(5,985,0);a.b('knot',940,y,56,56);a.k(9,1025,y);a.b('knot',1165,0,72,72);a.b('knot',1165,72,60,60);a.b('crate',1235,0,50,50);a.k(2,1235,50);y=fr(a,'wood',[1310,1450],0,108);a.k(3,1380,0);a.k(12,1380,y)}},
 {name:'Swing City',art:'swing',song:5,tr:2,g:1,nocar:1,sky:9,dim:'#fff0e010',crowd:'#7a4a6a',hat:'',line:[10,0,6,15,3,13],
  build(a){for(const x of[960,1110,1260,1410])a.hang('ringy',x,126,250,66,66);for(let i=0;i<3;i++)a.b('crash',930,i*32,130,32);a.k(4,930,96);let y=fr(a,'truss',[1070,1220],0,108);a.k(7,1145,0);a.b('crash',1115,y,104,30);a.k(1,1115,y+30);a.k(11,1195,y);for(let i=0;i<2;i++)a.b('crash',1370,i*32,140,32);a.k(9,1340,64);a.b('crate',1405,64,48,48)}},
-{name:'Robot Heart-ish (Sunrise Set, 11 a.m.)',art:'rheart',song:4,tr:-2,g:1,nocar:1,sky:9,dim:'#fff0e00c',crowd:'#5a2f4a',hat:'phone',line:[5,4,0,14,8,15],
+{name:'Robot Heart (Sunrise Set, 11 a.m.)',art:'rheart',song:4,tr:-2,g:1,nocar:1,sky:9,dim:'#fff0e00c',crowd:'#5a2f4a',hat:'phone',line:[5,4,0,14,8,15],
  build(a){let y=fr(a,'speaker',[905,1060],0,104,'truss',16,54);a.k(1,982,0);a.b('wireheart',925,y,104,94);a.k(9,1035,y);a.b('trunk',1170,0,92,62);a.k(10,1170,62);y=fr(a,'speaker',[1285,1440],0,104,'truss',16,54);a.k(6,1362,0);a.k(12,1310,y);a.b('wireheart',1420,y,104,94)}});
