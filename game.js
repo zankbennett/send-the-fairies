@@ -399,6 +399,8 @@ const toggle=(id,f)=>$(id).onclick=()=>{const v=$(id).getAttribute('aria-pressed
 $('auto').setAttribute('aria-pressed',auto);toggle('auto',v=>{auto=v;try{localStorage.setItem('stf-auto',v?'1':'0')}catch{}if(state==='lost')$('again').hidden=v,$('again').textContent=$('again').textContent||line1('again')});$('again').onclick=()=>go(si);
 $('arc').setAttribute('aria-pressed',fullArc);toggle('arc',v=>{fullArc=v;try{localStorage.setItem('stf-arc',v?'1':'0')}catch{}});toggle('mute',v=>{Sound.mute(v);store.set('stf-mute',v)});if(store.get('stf-mute',false)){$('mute').setAttribute('aria-pressed',true);Sound.mute(true)}
 $('reset').onclick=e=>{go(si);e.currentTarget.blur()};$('skip').onclick=()=>advance(si+1);$('next').onclick=e=>{advance(si+1);e.currentTarget.blur()};
+/* off to Spotify: the game goes quiet until you're back, so the two don't play over each other */
+{let away=false;$('hear').onclick=()=>{away=true;Sound.mute(true)};addEventListener('focus',()=>{if(away){away=false;Sound.mute($('mute').getAttribute('aria-pressed')==='true')}})}
 const begin=f=>{Sound.start();$('gate').hidden=true;$('bar').hidden=$('hush').hidden=false;playing=true;f()};
 RUN=store.get('stf-run',null);if(RUN&&RUN.v!==2)RUN=null;RUN??=lastYears();for(const k of['stf-kyle','stf-boxes'])try{localStorage.removeItem(k)}catch{}
 /* the gate. Never been: pick somebody, you're in. Been before: one button, and they're standing next to it. */
