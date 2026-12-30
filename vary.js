@@ -8,7 +8,7 @@ const TWISTS={
  joy:{n:'MOVING TARGET',p:'They\'re on an art car and it isn\'t stopping.'},
  float:{n:'LOW GRAVITY',p:'Somebody took something and now everything floats.'}};
 const NOTWIST=new Set(['void','moon','cheese','cloud','sea','dust','white','book','office','temple','exodus']);
-const POSTS=new Set(['wood','truss','ice','glass','column','gilt','concrete','candy','plank','book','bamboo']),FLAT=new Set('b k hang float sub shroom net screen gate button rv lift mov on jet fan seesaw ufo bumper'.split(' '));
+const POSTS=new Set(['wood','charred','truss','ice','glass','column','gilt','concrete','candy','plank','book','bamboo']),FLAT=new Set('b k hang float sub shroom net screen gate button rv lift mov on jet fan seesaw ufo bumper'.split(' '));
 const BOOMY=[['speaker',56,60],['keg',46,46],['crate',48,48],['boomer',46,46],['disco',56,56],['potty',58,98]],notes=new Map();
 function study(s){let n=notes.get(s.id);if(n)return n;const calls=[];s.build(new Proxy({},{get:(_,k)=>(...a)=>{calls.push([k,a])}}));const B=calls.filter(q=>q[0]==='b').map(q=>q[1]),count=B.reduce((m,q)=>(m[q[0]]=(m[q[0]]||0)+1,m),{});
   const P=Object.keys(count).filter(k=>POSTS.has(k)).sort((a,b)=>count[b]-count[a]),C=B.filter(([k,,,w,h])=>!POSTS.has(k)&&!ROUND_[k]&&w>=36&&w<=92&&h>=30&&h<=104&&!['tent','tri','cone','tutu','swan','coupe','mask','heartbus'].includes(k)).map(q=>[q[0],q[3],q[4]]);
