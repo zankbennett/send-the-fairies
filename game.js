@@ -30,7 +30,7 @@ const left=()=>Math.max(0,S.shots-qi-(ready||spent?0:1));
 
 /* ---------- Building a venue ---------- */
 function load(n,again){
-  si=(n+STAGES.length)%STAGES.length;if(!again){tries=1;cast=[];STAGES[si].signs=Array.from({length:7},()=>line1('signs'))}else tries++;S=variant(STAGES[si]);S.signs??=[];
+  si=(n+STAGES.length)%STAGES.length;if(!again){tries=1;cast=[];flyby=null;STAGES[si].signs=Array.from({length:7},()=>line1('signs'))}else tries++;S=variant(STAGES[si]);S.signs??=[];
   spent=false;lostT=partyT=0;engine=Engine.create({positionIterations:10,velocityIterations:8});engine.gravity.y=S.g;engine.gravity.scale=G_FALL*F;
   blocks=[];kills=[];flyers=[];anchors=[];parts=[];rings=[];waves=[];bubbles=[];dancers=[];rockets=[];booms=[];later=[];if(!Sound.quiet)whams=[];pool=wheel=rampAt=null;zones=[];wells=[];portals=[];jets=[];belts=[];spans=[];seesaws=[];scorch=[];slowmo=hype=0;
   qi=0;ready=true;hop=0;active=pull=release=null;dots=[];oldDots=[];ticks=0;state='play';naked=false;closeup=null;still=null;grumbleAt=time+3;
@@ -150,7 +150,7 @@ function fire(vx,vy){
   const k=cur(),P=LINEUP[k],opt={density:P.dens?P.dens*.5:.0028,friction:.6,frictionAir:0,restitution:k===13?.7:k===6?.45:.18},b=P.w?Bodies.rectangle(SLING.x,SLING.y,P.w,P.h,{...opt,chamfer:{radius:6}}):Bodies.circle(SLING.x,SLING.y,P.r||R,opt);
   b.collisionFilter.group=-7;const f={t:'fly',k,body:b,age:0,uses:(k===5||k===11?2:1)+(has('ray')?1:0),sc:1,trail:[],va:Math.atan2(vy,vx)+Math.PI/2,main:true};b.G=f;Composite.add(engine.world,b);Body.setVelocity(b,{x:vx,y:vy});if(k>3&&!UPRIGHT[k])Body.setAngularVelocity(b,.02);
   for(const q of flyers)q.main=false;flyers.push(f);active=f;ready=false;oldDots=dots;dots=[];twang=1;
-  say(SLING.x+30,SLING.y-90,S.shots-qi===1&&state==='play'?line1('last'):k<4?line1('launch'):deal('prop'+k,LINES.prop[k-4]),1.8);Sound.fx('launch');burst(SLING.x,SLING.y,14,[P.wing[0],'#fff'],4)}
+  say(SLING.x+30,SLING.y-90,S.shots-qi===1&&state==='play'?line1('last'):k<4?line1('launch'):pickLine('prop'+k,'prop'+k,LINES.prop[k-4]),1.8);Sound.fx('launch');burst(SLING.x,SLING.y,14,[P.wing[0],'#fff'],4)}
 function leave(f){if(f.dead)return;f.dead=true;if(f.glue)Composite.remove(engine.world,f.glue);Composite.remove(engine.world,f.body);flyers=flyers.filter(q=>q!==f);const p=f.body.position;burst(p.x,p.y,f.t==='fly'?14:5,[LINEUP[f.k||0].wing[0],'#fff'],4);if(f.t==='fly')puff(p.x,p.y,5)}
 const canTrick=f=>f.t==='fly'&&f.uses>0&&(!f.landed||f.k===4||f.k===6||f.k===12||f.k===13);
 /* Tricks never look at the pointer: whatever is in the air carries on the way it was already going */

@@ -44,7 +44,7 @@ const bikeBit=c=>{for(const x of[-50,50]){c.strokeStyle=INK;c.lineWidth=9;c.begi
 function favourStops(){const n=Math.min(7,LIFE.year),A=[];for(let i=0;i<n;i++)A.push(Math.round(3+(i+.5)*15/n));return A}
 const spare=()=>RUN.items.filter(id=>!SECRET[id]);
 function favour(then){RUN.favs??=favourStops();const at=RUN.favs[0];if(at==null||RUN.stop<at)return then();
-  const done=RUN.did??=[],Q=Object.keys(FAVOURS).filter(k=>{const f=FAVOURS[k];return f.y<=LIFE.year&&(!f.one||LIFE.year===1)&&!done.includes(k)});RUN.favs.shift();if(!Q.length)return save(),then();
+  const done=RUN.did??=[],Q=Object.keys(FAVOURS).filter(k=>{const f=FAVOURS[k];return f.y<=LIFE.year&&(!f.one||LIFE.year===1)&&!done.includes(k)});RUN.favs.shift();RUN.helped=RUN.stop;if(!Q.length)return save(),then();
   const best=Math.max(...Q.map(k=>FAVOURS[k].y)),k=pick(Math.random()<.5?Q.filter(k=>FAVOURS[k].y===best):Q),f=FAVOURS[k];done.push(k);save();
   const P=$('pick'),q=document.createElement('canvas');P.innerHTML='';P.className='calm help';q.width=1440;q.height=640;{const c=q.getContext('2d');c.scale(.9,.9);c.translate(0,-170);f.d(c)}
   const row=el('div','','starts'),text=el('p',f.p);P.append(q,el('h1',f.q),text,row);

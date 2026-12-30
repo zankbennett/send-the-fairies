@@ -40,4 +40,18 @@ sky:['DAVE, YOUR MUM IS AT THE GATE','WILL YOU MARRY ME, SUBWOOFER?','LOST CHILD
 const deal=(()=>{let mem={};try{mem=JSON.parse(localStorage.getItem('stf-decks'))||{}}catch{}
   return(key,list)=>{let d=mem[key];if(!Array.isArray(d)||!d.length||d.some(i=>i>=list.length)){d=list.map((_,i)=>i);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}}
     const i=d.pop();mem[key]=d;try{localStorage.setItem('stf-decks',JSON.stringify(mem))}catch{}return list[i]}})();
-const line1=k=>deal(k,LINES[k]);
+
+/* ---------- Jokes that know where they are ----------
+   HERE holds lines that only make sense in one place: HERE.airport.grump and so on, filled in by the jokes-*.js files.
+   Off the playa (nobody's dusty yet, or nobody's supposed to know) it's those or nothing: anything about camps, dust or
+   the Man is left out of the general lists too. On the playa, a place gets its own lines in first, mixed with the rest. */
+const HERE={},OFFPLAYA=new Set(['airport','mart','gas','office']);
+const DUSTY=/playa|dust|camp|burn|moop|fence|temple|totem|tent|yurt|sunrise|sunset|daft|diplo|mud|rain|art car|port[ao]|potty|default world|esplanade|dome|gift|stage|\bdj\b|\bsets?\b|exodus|desert|tarp|shade|kandi|rave|festival|coachella|wristband|chihuahua|medic|orgy|generator|subwoofer|sound|art\b/i;
+const jokes=(id,text)=>{const H=HERE[id]??={};for(const l of text.trim().split('\n')){const i=l.indexOf('|');(H[l.slice(0,i)]??=[]).push(l.slice(i+1))}};
+const hereNow=()=>STAGES[si]?.id;
+const pickLine=(()=>{let at='',told={};const clean={};
+  return(slot,key,list)=>{const id=hereNow(),mine=HERE[id]?.[slot],k=id+'/'+slot;if(at!==id+tries){at=id+tries;told={}}
+    if(OFFPLAYA.has(id)){if(mine)return deal(k,mine);const l=clean[key]??=list.filter(s=>!DUSTY.test(s));return l.length>2?deal('off/'+key,l):deal(key,list)}
+    if(mine&&(told[slot]??=0)<mine.length&&Math.random()<.7){told[slot]++;return deal(k,mine)}
+    return deal(key,list)}})();
+const line1=k=>pickLine(k,k,LINES[k]);
