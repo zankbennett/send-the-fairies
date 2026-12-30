@@ -29,7 +29,7 @@ Make a branch, open a pull request, merge it. GitHub checks every pull request, 
 | `art.js`, `scenes.js`, `detail.js` | People, props and backgrounds |
 | `order.js`, `hunt.js`, `loot.js` | The week, the map and the finds |
 | `who.js`, `story.js`, `years.js` | Characters, camp, and what carries over to next year |
-| `lines.js`, `vary.js` | Signs, chatter and twists |
+| `lines.js`, `jokes-*.js`, `vary.js` | Signs, chatter, jokes for each place, and twists |
 | `weather.js` | Weather that carries across parties |
 | `tunes.js`, `audio.js` | The songs, and the synth that plays them |
 
