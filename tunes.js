@@ -52,7 +52,7 @@ const TUNES=(()=>{
     riff:run(8,(s,b,q)=>({0:b<4?'0:E3/2':'0:D3/2',3:'3:F#3/2',6:'6:G3/2',9:'9:A3/2',12:b<4?'12:E3/2':'12:D3/2',14:b<3?'14:E3/2':'14:D3/2'})[q]),
     tick:run(8,(s,b,q)=>`${q}:${b<4?'G4':'F#4'}/1`),
     sung:['','','','','0:D3/3 4:D3/3 6:G3/4 10:G3/2 12:F#3/8','6:F#3/3 10:F#3/2 12:A3/1 13:F#3/1 14:A3/1 15:D4/1','0:A3/3 4:A3/2 6:G4/4 10:G4/2 12:F#4/8','13:G3/1 14:B3/1 15:E4/1'],
-    hook:run(8,(s,b,q)=>({0:b<4?'0:E4/3':'0:D4/3',3:'3:F#4/3',6:'6:G4/3',9:'9:A4/3',12:b<4?'12:E4/2':'12:D4/2',14:b<3?'14:E4/2':b===7?'14:B4/1 15:G4/1':'14:D4/2'})[q]),keys:1,
+    hook:run(8,(s,b,q)=>({0:b<4?'0:E4/3':'0:D4/3',3:'3:F#4/3',6:'6:G4/3',9:'9:A4/3',12:b<4?'12:E4/2':'12:D4/2',14:b<3?'14:E4/2':b===7?'14:B4/1 15:G4/1':'14:D4/2'})[q]),moog:1,
     acc:[[3,6],[3,6,14]]},
   armchair:{title:'Armchair',bpm:122,gain:1,from:0,
     bass:['0:F0/16','0:F0/8 8:G0/8','0:Eb0/16','0:Eb0/8 8:D0/8','0:F0/16','0:F0/8 8:D0/8','0:Eb0/16','0:Eb0/8 8:G0/8'],
@@ -138,6 +138,12 @@ function Band(kit){
     sung(n,t,d,v){const len=d*1.04,a=Math.min(.09,d*.35);note(n,t,len,.043*v,{osc:SUPER,cut:[900,2600,Math.min(.35,d*.7)],fall:1500,q:.7,a,r:.45,vib:6,echo:.22,room:.5});
       for(const s of[-1,1])note(n+12,t,len,.016*v,{osc:[['sawtooth',s*11,1],['sawtooth',s*-5,.6]],cut:[1400,3000,.3],q:.6,a:a*1.3,r:.5,pan:s*.8,room:.5})},
     hook(n,t,d,stab,z=1){note(n,t,d*(stab?.8:.97),.062*z,{osc:SUPER,cut:stab?[7200,1700,.2]:[2600,7200,.09],fall:stab?1000:3800,q:1,a:.006,r:stab?.16:.28,vib:stab?0:9,dec:stab?.16:0,sus:.25,echo:.34,room:.4});for(const s of[-1,1])note(n+12,t,d*.9,.02*z,{osc:[['sawtooth',s*11,1]],cut:[4200,2800,.3],a:.01,r:.3,pan:s*.8,room:.4})},
+    // three fat oscillators, one of them an octave down, leaning into a ladder: two filters in a row, a bit of drive, and it slides between notes
+    moog(n,t,d,v,open=.5){const end=t+d+.22,g=ac.createGain(),a=ac.createBiquadFilter(),b=ac.createBiquadFilter(),dr=ac.createWaveShaper(),pre=ac.createGain(),wt=ac.createGain(),was=V.last&&t-V.last.t<.5&&t>V.last.t?V.last.n:n;V.last={n,t};
+      const top=hz(n)*(2.6+open*3.4),low=hz(n)*(1.25+open*.7);for(const[f,q]of[[a,.6],[b,5]]){f.type='lowpass';f.Q.value=q;f.frequency.setValueAtTime(low*.8,t);f.frequency.linearRampToValueAtTime(top,t+.028);f.frequency.setTargetAtTime(low,t+.03,.1+d*.22)}
+      dr.curve=V.warm??=Float32Array.from({length:513},(_,i)=>Math.tanh((i/256-1)*1.8)/Math.tanh(1.8));pre.gain.value=.34;
+      for(const[type,det,lev,oct]of[['sawtooth',-5,.9,0],['sawtooth',6,.8,0],['square',0,.75,-12],['triangle',2,.6,-12]]){const w=ac.createOscillator(),l=ac.createGain(),f=hz(n+oct);w.type=type;w.detune.value=det;w.frequency.setValueAtTime(hz(was+oct),t);w.frequency.exponentialRampToValueAtTime(f,t+(was===n?.001:.045));l.gain.value=lev;w.connect(l).connect(pre);w.start(t);w.stop(end)}
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.setTargetAtTime(v*.72,t+.01,.12);g.gain.setTargetAtTime(0,t+d*.94,.045);pre.connect(a).connect(b).connect(dr).connect(g).connect(bus);wt.gain.value=.2;g.connect(wt);wt.connect(echo);wt.connect(kit.room())},
     // the bit between the kicks
     rumble(n,t,d,L,q){note(n,t,d*.85,q===2?.24:.18,{osc:[['sine',0,1],['sawtooth',-5,.16,12],['sawtooth',5,.16,12]],cut:[420+L*160,130,.1],q:5,dec:.08,sus:.2,r:.04})},
     // a small silver box, misused
@@ -155,11 +161,12 @@ function Band(kit){
       if((L>=2||big)&&T.acc[bar%2].includes(q))V.knock(t,q%2?92:118,.2);if(big&&since===0)hiss(t,2.2,.22,'highpass',5200,3000);
       if(T.hard){if(q%4){let b=T.bass[0];for(const e of T.bass)if(e.at<=pos)b=e;V.rumble(b.n[0],t,six,l,q%4)}}else held(T.bass,(n,d)=>V.bass(n[0],t,d,l,T.roll,spb))}
     held(T.pad,(n,d)=>V.pad(n,t,d,l,big));if(T.keys)hits(T.pad,(n,d,t)=>V.keys(n,t,d));
-    if(T.hard)hits(T.riff,(n,d,t)=>V.acid(n[0],t,d,l,u,big));else hits(T.riff,(n,d,t)=>V.pluck(n,t,d,l,u,big?.9:.95+.1*l));if(T.tick&&(L>=1||big||build))hits(T.tick,(n,d,t)=>V.tick(n[0],t,l,q%4===0?1:0,T===TUNES.tomorrow?2.4:1.2));
+    if(T.hard)hits(T.riff,(n,d,t)=>V.acid(n[0],t,d,l,u,big));else if(T.moog)hits(T.riff,(n,d,t)=>{if(!big&&(l<2&&(s>>4)%16>=12||build))V.moog(n[0],t,d,.085+.05*u,.1+.09*l+.6*u)});else hits(T.riff,(n,d,t)=>V.pluck(n,t,d,l,u,big?.9:.95+.1*l));if(T.tick&&(L>=1||big||build))hits(T.tick,(n,d,t)=>V.tick(n[0],t,l,q%4===0?1:0,T===TUNES.tomorrow?2.4:1.2));
     // nine tenths riff: four bars in forty somebody remembers the words. The rest of the time the riff comes in huge, and gets its breath back for four bars in sixteen
     const B=(s>>4)%40,words=!big&&!build&&B>=32&&T.sung.some(e=>e.at>>6===(B>>2)%2)&&(B<36)===T.sung.some(e=>e.at<64),huge=L>=2||(s>>4)%16<12,push=T.push||1,stabs=T.vox===2?T.hook:T.riff;
     if(build&&T.rise)hits(T.vox?stabs:T.hook,(n,d,t)=>V.riff(n,t,d,(.25+.6*u)*T.rise));
-    if(big){if(T.vox)hits(stabs,(n,d,t)=>V.riff(n,t,d,push));else hits(T.hook,(n,d,t)=>V.hook(n[0],t,d,T.stab,T.loud||1));if(T.lead)hits(T.lead,(n,d,t)=>V.sung(n[0],t,d,1.1))}
+    if(T.moog&&(big||huge&&!build&&!words))hits(T.hook,(n,d,t)=>V.moog(n[0],t,d,big?.17:.088+.01*l,big?1:.35+.1*l));
+    else if(big){if(T.vox)hits(stabs,(n,d,t)=>V.riff(n,t,d,push));else hits(T.hook,(n,d,t)=>V.hook(n[0],t,d,T.stab,T.loud||1));if(T.lead)hits(T.lead,(n,d,t)=>V.sung(n[0],t,d,1.1))}
     else if(words)hits(T.sung,(n,d,t)=>V.sung(n[0],t,d,.8+.08*L));
     else if(huge&&!build)hits(T.vox||T===TUNES.circling?stabs:T.hook,(n,d,t)=>V.riff(n,t,d,(.62+.08*l)*push))}
   return{plug,play,get tune(){return tune},chord(s){const p=s%128,P=tune.pad;let b=P[0];for(const e of P)if(e.at<=p)b=e;return b.n}}}
