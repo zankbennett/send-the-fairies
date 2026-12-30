@@ -1,5 +1,5 @@
 'use strict';
-/* Twelve real songs, rebuilt note for note out of oscillators. No recordings and no voices in here: the basslines, chords and
+/* Eleven real songs, rebuilt note for note out of oscillators. No recordings and no voices in here: the basslines, chords and
    hooks are the originals', and where somebody sang, a synth has a go instead.
    Every part is a list of bars; every bar is step:note/length in sixteenths. Eight bars and round again.
    bass, pad, riff (what never stops), sung (the tune somebody used to sing) and hook (what comes in at the drop).
@@ -76,14 +76,6 @@ const TUNES=(()=>{
     riff:run(8,(s,b,q)=>`${q}:${[['A3','C#4','E4'],['B3','D4',b===3?'F#4':'G4'],['A3','C4','E4'],['A3','D4','E4']][b>>1][s%32%3]}/1`),
     lead:['6:C#4/18','8:A3/2 10:B3/6','0:D4/27','','0:C4/25','12:B3/2 14:A3/18','','8:A3/2 10:B3/5'],
     hook:[],sung:[],keys:1,vox:1,rise:.7,push:.85,acc:[[3,11],[6,14]]},
-  madrid:{title:'Madrid',bpm:124,gain:1,from:0,
-    bass:['0:E1/32','','0:D1/32','','0:C1/32','','0:D1/32',''],
-    pad:['0:E2+B2+F#3+G3/32','','0:D2+A2+E3+F#3/32','','0:C2+G2+D3+E3/32','','0:D2+A2+E3+F#3/32',''],
-    // twelve to the bar over a straight four
-    riff:[['B3','G3','','G3','G3','B3','G3','','G3','G3'],['B3','G3','','G3+B3','G3','B3','G3+C4','','G3+B3','G3'],['A3','F#3','','F#3','F#3','A3','F#3','','F#3','F#3'],['A3','F#3','','F#3','F#3','A3','F#3+B3','','F#3+A3','F#3'],['G3','E3+B3','G3','E3','E3','G3','E3+B3','G3','E3','E3'],['G3','E3+B3','G3','E3','E3','G3','E3+A3','','E3+G3','E3'],['A3','F#3+B3','A3','F#3','F#3','A3','F#3+B3','A3','F#3','F#3'],['A3','F#3+B3','','F#3','F#3','A3+D4','F#3+B3','','F#3+A3','F#3']].map(b=>b.map((n,i)=>n&&`${[0,2.667,4,5.333,6.667,8,10.667,12,13.333,14.667][i]}:${n}/2`).filter(Boolean).join(' ')),
-    tick:['E','E','D','D','C','C','D','D'].map(k=>Array.from({length:12},(_,i)=>`${(i*4/3).toFixed(3)}:${i%4===2?{E:'B3',D:'A3',C:'G3'}[k]:k+'3'}/1`).join(' ')),
-    lead:['','15:D4/31','','15:C4/31','','','0:D4/30','15:E4/16'],
-    hook:[],sung:[],vox:1,rise:1,push:1.35,acc:[[],[]]},
   need:{title:'All I Need Is You',bpm:124,gain:1,from:0,
     bass:['0:A0/16','0:C1/16','0:F0/32','','0:A0/16','0:C1/16','0:F0/32',''],roll:1,
     pad:['0:A1+G2+C3+E3/16','0:C2+G2+B2+D3/16','0:F1+G2+A2+C3/32','','0:A1+G2+C3+E3/16','0:C2+G2+B2+D3/16','0:F1+G2+A2+C3/32',''],

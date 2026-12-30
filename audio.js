@@ -15,7 +15,7 @@ const Sound=(()=>{
     {bpm:142,root:40,ch:[[0,3,7,12],[1,5,8,13],[0,3,7,12],[10,13,17,22]],arp:[0,1,0,2,0,3,0,1],wave:'sawtooth',bass:[0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1]},
     {bpm:66,root:45,soft:1,kick:[0],ch:[[0,3,7,10],[8,12,15,19],[3,7,10,14],[5,8,12,15]],arp:[0,2,3,2,1,2,3,2],wave:'sine',bass:[0]}];
   // eleven onwards are Circling The Sun, Drift Away With The Tide, Something Sweeter, Feels Like Home, Tomorrow and Who We Are
-  for(const k of['circling','drift','sweeter','feels','tomorrow','who','armchair','heart','rome','madrid','need','alone','hard'])songs.push({bpm:TUNES[k].bpm,root:0,ch:[[0]],tune:TUNES[k]});
+  for(const k of['circling','drift','sweeter','feels','tomorrow','who','armchair','heart','rome','need','alone','hard'])songs.push({bpm:TUNES[k].bpm,root:0,ch:[[0]],tune:TUNES[k]});
   song=songs[0];
   /* The camp's tune: somebody shouting a name across a field, twice, then giving up and wandering home.
      Sixteenth-note steps, semitones from the root; four bars, and it comes round in every song. */

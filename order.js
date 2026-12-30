@@ -28,10 +28,10 @@ const DAYS={};
  for(const id of['brunch','coach','selfie','bubbles','white','rich','rheart','hearts','tutu'])STAGES.find(s=>s.id===id).odd='pony';for(const id of['ship','silent','daft','trash','spare','train','moth','chomp','man'])STAGES.find(s=>s.id===id).odd='dark';
  for(const id of['bath','warehouse','talk','wings','moon'])STAGES.find(s=>s.id===id).in=1;
  /* whose record is on: 11 Circling The Sun, 12 Drift Away With The Tide, 13 Something Sweeter, 14 Feels Like Home, 15 Tomorrow, 16 Who We Are,
-    17 Armchair, 18 Heart, 19 A Week In Rome, 20 Madrid, 21 All I Need Is You, 22 You're Not Alone.
-    23 is Carl's: hard, fast techno, and only for him.
+    17 Armchair, 18 Heart, 19 A Week In Rome, 20 All I Need Is You, 21 You're Not Alone.
+    22 is Carl's: hard, fast techno, and only for him.
     A few places suit one in particular. The rest take turns, never the same twice running. The odd ones keep their odd tunes. */
- {const suits={23:'playground',11:'sunrise steam whomp dome daft',12:'phone cinema ship duck cloud dust sea slip pool moon',13:'loo candy limon brunch bubbles cheese foam',14:'first toast greet camp rvparty pants hoa spare',15:'dip piano yoga queue rheart exodus roof better',16:'crew man thunder silent mirror volcano',17:'hoa pants daft bath',18:'rheart hearts loo',19:'yoga queue greet spare',20:'limon brunch pool',21:'better roof steam',22:'camp rvparty exodus moon'},own={};for(const n in suits)for(const id of suits[n].split(' '))own[id]=+n;
-  let last=0,turn=0;STAGES.forEach((s,i)=>{const ahead=own[STAGES[i+1]?.id];if(own[s.id]&&own[s.id]!==last)s.song=own[s.id];else if(own[s.id]||[0,1,2,3,4,8].includes(s.song)||s.id==='chute')do s.song=11+turn++*5%12;while(s.song===last||s.song===ahead);if(s.song>10)s.tr=0;last=s.song})}
+ {const suits={22:'playground',11:'sunrise steam whomp dome daft',12:'phone cinema ship duck cloud dust sea slip pool moon',13:'loo candy limon brunch bubbles cheese foam',14:'first toast greet camp rvparty pants hoa spare',15:'dip piano yoga queue rheart exodus roof better',16:'crew man thunder silent mirror volcano',17:'hoa pants daft bath',18:'rheart hearts loo',19:'yoga queue greet spare',20:'better roof steam',21:'camp rvparty exodus moon'},own={};for(const n in suits)for(const id of suits[n].split(' '))own[id]=+n;
+  let last=0,turn=0;STAGES.forEach((s,i)=>{const ahead=own[STAGES[i+1]?.id];if(own[s.id]&&own[s.id]!==last)s.song=own[s.id];else if(own[s.id]||[0,1,2,3,4,8].includes(s.song)||s.id==='chute')do s.song=11+turn++*5%11;while(s.song===last||s.song===ahead);if(s.song>10)s.tr=0;last=s.song})}
  for(const s of STAGES)if(!VENUE_ART[s.art]||!TOUCH[s.art]&&!V2[s.art]&&!V3[s.art]&&!V6[s.art])throw new Error('Missing art: '+s.art);
  const seen=new Set();for(const s of STAGES){s.fresh=[...new Set(s.line)].filter(k=>!seen.has(k));s.fresh.forEach(k=>seen.add(k))}}
