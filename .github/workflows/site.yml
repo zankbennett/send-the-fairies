@@ -1,0 +1,40 @@
+# Pull requests: check the game builds. Merges to main: check it, then put it live.
+name: Site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run build
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    permissions:
+      contents: read
+      id-token: write   # lets GitHub prove who it is to Google, so no key is stored
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run build
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/1063049914393/locations/global/workloadIdentityPools/github/providers/send-the-fairies
+          service_account: github-deploy@send-the-fairies.iam.gserviceaccount.com
+      - run: npx -y firebase-tools@16.0.1 deploy --only hosting --non-interactive
