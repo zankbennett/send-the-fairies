@@ -28,7 +28,7 @@ Make a branch, open a pull request, merge it. GitHub checks every pull request, 
 | `stages.js`, `more.js`, `extra.js`, `acts*.js`, `heart.js`, `vets.js` | The parties |
 | `art.js`, `scenes.js`, `detail.js` | People, props and backgrounds |
 | `order.js`, `hunt.js`, `loot.js` | The week, the map and the finds |
-| `who.js`, `hats.js`, `story.js`, `years.js` | Characters, camp, and what carries over to next year |
+| `who.js`, `hats.js`, `wear.js`, `story.js`, `years.js` | Characters, camp, and what carries over to next year |
 | `lines.js`, `jokes-*.js`, `vary.js` | Signs, chatter, jokes for each place, and twists |
 | `weather.js` | Weather that carries across parties |
 | `tunes.js`, `audio.js` | The songs, and the synth that plays them |
