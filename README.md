@@ -14,8 +14,10 @@ Then open http://localhost:4173. Nothing to install. Edit a file and reload.
 
 ## Ship it
 
-    npm run build     # checks the scripts, then bundles to dist/index.html
-    npm run deploy    # builds, then deploys to Firebase Hosting
+Make a branch, open a pull request, merge it. GitHub checks every pull request, and merging to `main` puts the game live at https://send-the-fairies.web.app.
+
+    npm run build     # the same check and build GitHub runs
+    npm run deploy    # deploy by hand, if you ever need to
 
 ## Where things are
 
