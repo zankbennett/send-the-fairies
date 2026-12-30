@@ -1,7 +1,7 @@
 'use strict';
 /* The heart bus, side on: LED wall in the middle, subs in a row underneath it, line arrays hanging off both ends, everyone
    who matters up on the roof and the big heart over all of it. x is the middle, y the ground. About 440 wide at s=1. */
-function heartCar(c,x,y,s,t,b,{heart:H=1,roof=1,people=1,arms=1,name='ROBOT HEART-ISH'}={}){c.save();c.translate(x,y);c.scale(s,s);const p=Math.pow(1-(b%1+1)%1,2);
+function heartCar(c,x,y,s,t,b,{heart:H=1,roof=1,people=1,arms=1,name='ROBOT HEART'}={}){c.save();c.translate(x,y);c.scale(s,s);const p=Math.pow(1-(b%1+1)%1,2);
   // wheels and shell
   for(const u of[-128,-92,120]){circ(c,u,-22,23,INK);circ(c,u,-22,17,'#3a3846');circ(c,u,-22,8,'#c3c8d6')}
   poly(c,[[-170,-34],[-170,-196],[-158,-210],[158,-210],[172,-190],[178,-110],[178,-34]],INK);poly(c,[[-165,-39],[-165,-194],[-156,-205],[156,-205],[167,-188],[173,-108],[173,-39]],'#ded8ca');rr(c,-165,-52,338,13,0,'#8b8790');rr(c,-165,-201,322,5,0,'#fffaf0');
@@ -13,7 +13,7 @@ function heartCar(c,x,y,s,t,b,{heart:H=1,roof=1,people=1,arms=1,name='ROBOT HEAR
   if(m===0)for(let k=5;k>0;k--)heart(c,0,-147,(k*17+(t*26)%17)*(1+p*.06),k%2?'#ff2e5e':'#3a0a24');
   if(m===1)for(let i=0;i<26;i++){const h=8+Math.abs(Math.sin(t*3+i*.9)*Math.cos(t*1.7+i*.4))*66+p*10;for(let j=0;j<h/7;j++)rr(c,-115+i*9,-112-j*7,7,5,0,j>7?'#fff':j>4?'#ff8fb0':'#ff2e5e')}
   if(m===2){for(let i=0;i<14;i++)poly(c,[[0,-149],[Math.cos(i*.449+t*.5)*180,-149+Math.sin(i*.449+t*.5)*180],[Math.cos(i*.449+.22+t*.5)*180,-149+Math.sin(i*.449+.22+t*.5)*180]],i%2?'#ff2e5e':'#ffb03e');heart(c,0,-147,24+p*5,'#fff')}
-  if(m===3){txt(c,'GET IN THE HEART',0,-154,24,'#fff');txt(c,'(IF YOU\'RE HOT ENOUGH)',0,-126,15,Math.floor(b*2)%2?'#ff8fb0':'#ff2e5e')}
+  if(m===3){txt(c,'GET IN THE HEART',0,-140,23,Math.floor(b*2)%2?'#ff8fb0':'#fff')}
   c.globalAlpha=.22;for(let i=0;i<30;i++)rr(c,-117+i*8,-193,1,88,0,'#000');for(let i=0;i<11;i++)rr(c,-117,-193+i*8,234,1,0,'#000');c.globalAlpha=1;c.restore();glow(c,0,-148,190,'#ff2e5e',.22+p*.16);
   // the roof rail, the arms, and what hangs off them
   if(roof){line(c,[[-166,-210],[-166,-238],[166,-238],[166,-210]],INK,7);line(c,[[-166,-210],[-166,-238],[166,-238],[166,-210]],'#c3c8d6',3);for(let i=1;i<8;i++)line(c,[[-166+i*41.5,-212],[-166+i*41.5,-238]],'#c3c8d6',2.4)}
