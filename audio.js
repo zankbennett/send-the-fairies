@@ -93,6 +93,7 @@ const Sound=(()=>{
       if(k==='boom'){hiss(t,.7,.6,'lowpass',1600,90);const o=tone('sine',120,t,.55,.8,master);o.frequency.exponentialRampToValueAtTime(30,t+.45)}
       if(k==='boing'){const o=tone('sine',160,t,.35,.4,master);o.frequency.exponentialRampToValueAtTime(520,t+.3)}
       if(k==='glitter'){const c=song.tune?band.chord(step).map(n=>n-(n<50?12:24)):song.ch[(step>>4)%4],o=song.tune?48:song.root+36;[0,1,2,3,0,1].forEach((n,i)=>tone('sine',hz(o+c[n%c.length]+(i>3?12:0)),t+i*.055,.3,.13,delay))}
+      if(k==='honk'){const f=[311,349,392,262][Math.random()*4|0];for(const q of[1,1.26]){tone('square',f*q,t,.13,.045,master,1500);tone('square',f*q,t+.17,.2,.045,master,1500)}}
       if(k==='bass'){const o=tone('sawtooth',95,t,.8,.7,master,900);o.frequency.exponentialRampToValueAtTime(32,t+.7)}
       if(k==='womp')[0,1,2,3].forEach(i=>{const o=tone('sawtooth',[233,220,208,196][i],t+i*.3,i>2?1:.27,.22,master,1100);if(i>2)o.frequency.exponentialRampToValueAtTime(150,t+1.8)});
       if(k==='gong')for(const f of[98,147,233,311,470])tone('sine',f,t,2.6,.2,master);

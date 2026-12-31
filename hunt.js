@@ -58,7 +58,7 @@ function huntWin(){if(mode!=='hunt'||!RUN||S.id==='man'||RUN.phase!=='play')retu
   RUN.stop++;RUN.phase='won';save()}
 /* the button at the bottom of everything: what happens now? */
 function huntNext(){if(!$('pick').hidden||scene||(trans&&!trans.done))return;$('msg').classList.remove('on');
-  if(S.id==='man')return play([['party'],['temple'],['twist']],weekOver);
+  if(S.id==='man')return play([['party'],['temple'],['twist'],['exodus']],weekOver);
   if(RUN.phase==='play'){RUN.trail.push({id:RUN.cur.id,quit:true});RUN.fresh=[];RUN.stop++;RUN.phase='won'}
   afterwards()}
 /* home, to see what you've done now */
@@ -76,7 +76,7 @@ function weekOver(){$('msg').classList.remove('on');const n=RUN.items.length,eve
   photo.toBlob(b=>{const f=new File([b],'my-terrible-camp.jpg',{type:'image/jpeg'});try{if(navigator.canShare?.({files:[f]})){const h=icon('M12 15V3M6.5 8.5 12 3l5.5 5.5M5 12v8.5h14V12','Send it to your friends');h.href='#';h.onclick=e=>{e.preventDefault();navigator.share({files:[f],text:'This is my camp now.'}).catch(()=>{})};a.before(h)}}catch{}},'image/jpeg',.9);
   a.onclick=async e=>{if(!window.claude?.use){say.textContent='Saved';return}e.preventDefault();say.textContent='Saving…';try{const d=await claude.use('downloads');if(!d)throw 0;await new Promise((ok,no)=>photo.toBlob(b=>d.save({filename:'my-terrible-camp.jpg',data:b}).then(ok,no),'image/jpeg',.9));say.textContent='Saved'}catch{say.textContent='Press and hold the picture to save it'}};
   const again=btn('Turn up alone',()=>{if(again.dataset.sure)return askWho(newRun);again.dataset.sure=1;again.textContent=sureAlone()}),next=btn('',packUp,'nextyear');next.append(el('b','Next year'),el('span',f<N?'It\'s always better. There\'s more to find.':'It\'s always better. Everyone\'s coming back.'));
-  const row=el('div','','others');row.append(again,btn('Just wander about',wander));P.append(el('h2',hooray(LIFE.year)),fig,el('p',`Year ${LIFE.year}: ${n} thing${n===1?'':'s'} and ${s} friend${s===1?'':'s'}. You've found ${ever} of the ${all} things there are${f?`, and ${f} of the ${N} that only veterans know about`:`. There are also ${N} places that only veterans ever find`}.${wentHomeIn()}`),next,row);P.hidden=false}
+  const row=el('div','','others');row.append(again,btn('Do Exodus again',()=>{P.hidden=true;play([['exodus']],weekOver)}),btn('Just wander about',wander));P.append(el('h2',hooray(LIFE.year)),fig,el('p',`Year ${LIFE.year}: ${n} thing${n===1?'':'s'} and ${s} friend${s===1?'':'s'}. You've found ${ever} of the ${all} things there are${f?`, and ${f} of the ${N} that only veterans know about`:`. There are also ${N} places that only veterans ever find`}.${wentHomeIn()}`),next,row);P.hidden=false}
 function resume(){mode='hunt';owed();if(RUN.phase==='end')return go(idx('man'),true),trans=null,weekOver();if(RUN.phase==='burn')return burn();if(RUN.phase==='play')return enter();go(idx(RUN.trail.at(-1).id),true);trans=null;if(RUN.phase==='pick')return openPick();if(RUN.phase==='won')return afterwards();nextLeads()}
 function wander(){mode='wander';$('pick').hidden=true;trans=null;go(Math.max(0,idx(store.get('stf-wander','airport'))),true)}
 
