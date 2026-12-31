@@ -33,8 +33,18 @@ function rebuild(s,n,plan){const N=study(s),r=rng(hashOf(s.id)+n*173);const name
 /* the same camp the other way round, with its walls made of something else */
 function flip(s,n){const N=study(s),X=N.calls.filter(q=>q[0]==='b'||q[0]==='k').map(q=>q[1][q[0]==='b'?1:1]),lo=Math.min(...X),hi=Math.max(...X),m=x=>lo+hi-x,sw={wood:'truss',truss:'wood',glass:'ice',ice:'glass'};
   const T={b:a=>[sw[a[0]]||a[0],m(a[1]),...a.slice(2)],k:a=>[a[0],m(a[1]),a[2]],hang:a=>[a[0],m(a[1]),...a.slice(2)],mov:a=>[a[0],m(a[1]),...a.slice(2)],fan:a=>[m(a[0]),a[1],a[2],a[3],-a[4],a[5]]};return{plan:'flip',build(a){for(const[k,q]of N.calls)a[k](...(T[k]?T[k](q):[m(q[0]),...q.slice(1)]))}}}
-function variant(s){if(s.id==='man')return s;const n=WINS[s.id]||0,tw=twistOn(s.id);let v=null;if(tw==='joy')v=rebuild(s,n,'joyride');else if(tw==='shh')v=rebuild(s,n+1,null);else if(n)v=n%3===2&&!s.noflip&&study(s).flat?flip(s,n):rebuild(s,n,null);if(!v&&!tw)return s;
-  const o={...s,shots:s.shots,plan:v?.plan};if(v){o.build=v.build;const e=EXTRA[v.plan]||0;o.shots=Math.max(3,Math.round((v.plan==='flip'?s.shots:3+Math.min(study(s).K,6)*.55)+e))}
+/* some parties ARE the thing you're climbing on: the wagon, the 747, the ship, the train. Those never get knocked down and
+   rebuilt. They stay where they are, and what's piled on top gets sillier instead */
+const STAR=new Set(['mov','ship','rv','arm','wheel']),starred=s=>study(s).calls.some(q=>STAR.has(q[0]));
+function dressed(s,lv,seed){if(lv<1)return null;return{plan:'star',lv,build(a){const r=rng(seed+3),W=wallsAt(lv).filter(w=>w[1]>1&&w[2]<=20||w[0]==='ice'),post={},T=study(s).calls,odd=['fur','jelly','crate'].concat(lv>3?['safe','goat']:[]);
+   for(const[k,q]of T){if(k==='b'){const[t,x,y,w,h]=q,up=POSTS.has(t)&&h>w,lid=POSTS.has(t)&&w>=96&&h<=18;let n=t;
+      if(up)n=post[y]??=r()<.2+lv*.05?take(r,W)[0]:t;else if(lid&&lv>2&&r()<.4)n='steel';else if(!POSTS.has(t)&&w>=44&&w<=64&&h>=40&&h<=56&&!T.some(o=>o[0]==='k'&&Math.abs(o[1][1]-x)<w/2&&o[1][2]>y)&&r()<.15+lv*.05)n=take(r,odd);
+      a.b(n,x,y,w,h);continue}
+     if(k==='k'){const roof=T.some(o=>o[0]==='b'&&Math.abs(o[1][1]-q[1])<o[1][3]/2+30&&o[1][2]>q[2]+20);a.k(...q,!roof&&lv>3&&q[2]>0&&r()<.5?take(r,['pru','kev']):null);continue}
+     a[k](...q)}
+   s.more?.(a,lv)}}}
+function variant(s){if(s.id==='man')return s;const n=WINS[s.id]||0,tw=twistOn(s.id);let v=null;if(starred(s))v=dressed(s,Math.max(wildness(s),Math.min(n,3)),hashOf(s.id)+n*173);else if(tw==='joy')v=rebuild(s,n,'joyride');else if(tw==='shh')v=rebuild(s,n+1,null);else if(n)v=n%3===2&&!s.noflip&&study(s).flat?flip(s,n):rebuild(s,n,null);if(!v&&!tw)return s;
+  const o={...s,shots:s.shots,plan:v?.plan,lv:v?.lv};if(v){o.build=v.build;const e=EXTRA[v.plan]||0;o.shots=v.plan==='star'?s.shots+(wildness(s)>3)+(wildness(s)>6):Math.max(3,Math.round((v.plan==='flip'?s.shots:3+Math.min(study(s).K,6)*.55)+e))}
   if(tw==='white'){o.storm=o.blind=true;o.shots++}if(tw==='float')o.g=s.g*.5;if(tw==='shh'){const f=o.build,side=hashOf(s.id)%2;o.shots++;o.build=a=>{f(a);a.sleep(side?842:1556)}}return o}
 const EXTRA={stairs:-2,chandeliers:-1,clouds:1,swing:1,pyramid:1,joyride:1};
 /* Zzz */
@@ -106,7 +116,7 @@ function loftOf(s,lv,seed){const N=study(s);if(N.calls.some(([k])=>!FIXEDISH.has
   if(!up)return null;
   const tops=add.filter(p=>p.h===16&&!add.some(o=>o!==p&&o.y===p.y+16&&Math.abs(o.x-p.x)<p.w/2)),extra=[];tops.forEach((p,i)=>{if(!i&&K<7)extra.push(['k',i+3,p.x,p.y+16,lv>3&&r()<.5?take(r,['pru','zorb']):null]),K++;else{const L=HEAVY.filter(h=>h[1]<=p.w+20),[k,w,h]=lv>1&&L.length?take(r,L):['crate',50,50];extra.push(['b',k,p.x,p.y+16,w,h])}});
   return{plan:'loft',up,K,build(a){for(const[k,q]of N.calls)a[k](...q);for(const p of add)a.b(p.k,p.x,p.y,p.w,p.h);for(const[k,...q]of extra)a[k](...q)}}}
-function wilder(s){const lv=wildness(s),tw=twistOn(s.id),n=WINS[s.id]||0;if(lv<1||tw==='joy')return variant(s);
+function wilder(s){const lv=wildness(s),tw=twistOn(s.id),n=WINS[s.id]||0;if(lv<1||tw==='joy'||starred(s))return variant(s);
   const seed=hashOf(s.id)+n*173+(mode==='hunt'?LIFE.year*911+(RUN?.stop||0)*37:0)+(tw==='shh'?5:0),plain=study(s).calls.every(q=>q[0]==='b'||q[0]==='k');
   // the first time you see a place it's mostly how its owners built it, unless it's late in the week and they've stopped listening
   const wild=lv>=3&&(plain||n)||lv>=4||lv>1&&hashOf(s.id)%(5-lv)===0;let v=wild||n?null:loftOf(s,lv,seed);if(!v&&(wild||n||plain&&lv>=2))v=contraption(s,Math.max(lv,2),seed);if(!v)return variant(s);

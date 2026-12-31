@@ -40,7 +40,7 @@ function makeLeads(){const d=dayAt(RUN.stop),fresh=q=>q.filter(id=>!RUN.seen.inc
   // places you haven't been come up more, but nowhere is ever used up
   P=mix(P).sort((a,b)=>(WINS[a]||0)-(WINS[b]||0)).slice(0,Math.max(6,P.length*.75|0));const L=mix(P).slice(0,has('nana')||has('pam')?4:3).map(id=>({id,stray:null,twist:null}));
   const S2=mix(Object.keys(STRAYS).filter(k=>!RUN.strays.includes(k)&&!((k==='tim'||k==='wanda')&&RUN.stop>16)&&(STRAYS[k].y||1)<=LIFE.year));mix(L).forEach((l,i)=>{if(S2.length&&Math.random()<(i?.2:.7)*(has('ian')||theme('stray')?1.6:1))l.stray=S2.pop()});
-  if(RUN.stop>2&&Math.random()<.62){const l=pick(L.filter(l=>!NOTWIST.has(l.id)));if(l){const Z=Object.keys(TWISTS).filter(k=>k!==RUN.last&&!(k==='white'&&STAGES[idx(l.id)].in));const th=themeOf(LIFE.year)?.t;l.twist=RUN.last=Z.includes(th)&&Math.random()<.6?th:pick(Z)}}
+  if(RUN.stop>2&&Math.random()<.62){const l=pick(L.filter(l=>!NOTWIST.has(l.id)));if(l){const Z=Object.keys(TWISTS).filter(k=>k!==RUN.last&&!(k==='joy'&&starred(STAGES[idx(l.id)]))&&!(k==='white'&&STAGES[idx(l.id)].in));const th=themeOf(LIFE.year)?.t;l.twist=RUN.last=Z.includes(th)&&Math.random()<.6?th:pick(Z)}}
   // the door nobody mentions
   const F=findable().filter(id=>!RUN.seen.includes(id)),old=LIFE.found.filter(id=>!RUN.seen.includes(id)&&!RUN.items.includes(id));RUN.sec??=0;
   if(F.length&&(RUN.tip||RUN.sec<(has('gil')?2:1)&&RUN.stop>2&&(Math.random()<(has('gil')?.3:.16)||!RUN.sec&&RUN.stop>9))){L[rand(L.length)]={id:F.sort((a,b)=>SECRET[a]-SECRET[b])[0],stray:null,twist:null,secret:1};RUN.sec++;RUN.tip=0}else if(old.length&&Math.random()<.08)L[rand(L.length)]={id:pick(old),stray:null,twist:null,secret:1}
