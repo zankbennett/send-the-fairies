@@ -64,7 +64,7 @@ LINES.arrive.push('Lasers and disco balls. Just a thought.','Loud things make ot
 /* The longer the week goes on, and the more years you come back, the more people pile things up. Early on a camp grows an extra
    floor. After that they build contraptions, out of whatever was lying about, and there's always something heavy at the top. */
 const CALMER=new Set(['man','temple','first']);
-const wildness=s=>CALMER.has(s.id)||s.vet?0:mode==='hunt'&&RUN?Math.min(8,Math.floor(RUN.stop/4)+(LIFE.year-1)*2):Math.min(8,Math.floor(STAGES.indexOf(s)/15)+(WINS[s.id]||0));
+const wildness=s=>CALMER.has(s.id)||s.vet?0:mode==='hunt'&&RUN?Math.min(12,Math.floor((RUN.stop+1)/3)+(LIFE.year-1)*3):Math.min(12,Math.floor(STAGES.indexOf(s)/12)+(WINS[s.id]||0)*2);
 const HEAVY=[['piano',112,84],['tub',118,60],['anvil',76,50],['bigmingo',86,116],['safe',70,70]];
 /* what a wall can be made of, and from which level somebody thinks it's a good idea */
 const WALLS=[['ice',1,20],['flamingo',1,30],['steel',2,18],['fur',3,34],['candy',3,20],['jelly',4,34],['gnome',5,30]];
@@ -93,18 +93,35 @@ const CONTRAPTIONS={
  // you know exactly what to do
  dominoes(g){const{a,r}=g,T=take(r,['book','plank','ice','candy']);for(let i=0;i<5;i++)a.b(T,894+i*66,0,18,112+i*8);g.spots.push({x:927,y:0,room:44,h:300},{x:1059,y:0,room:44,h:300});const y=towerOf(g,1300,136,2+(g.lv>4)+(g.lv>6));if(g.lv>4&&y<330)g.dangle.push([1300,y]);towerOf(g,1450,96,1)},
  // everybody takes a turn
- jenga(g){const{a,r}=g,n=3+Math.floor(g.lv/2),M=['ice','fur','jelly','candy','steel','crate','hay','cheddar'];let y=0;for(let i=0;i<n;i++){const T=take(r,M),U=take(r,M);for(const d of[-1,0,1])a.b(d?T:U,1190+d*62,y,54,40);y+=40;a.b(i%2?g.Q:'steel',1190,y,200,16);y+=16}g.tops.push({x:1190,y,w:60});g.spots.push({x:1112,y,room:40,h:200},{x:1268,y,room:40,h:200});towerOf(g,975,116,1+(g.lv>4));towerOf(g,1405,116,1+(g.lv>3))},
+ jenga(g){const{a,r}=g,n=Math.min(7,3+Math.floor(g.lv/2)),M=['ice','fur','jelly','candy','steel','crate','hay','cheddar'];let y=0;for(let i=0;i<n;i++){const T=take(r,M),U=take(r,M);for(const d of[-1,0,1])a.b(d?T:U,1190+d*62,y,54,40);y+=40;a.b(i%2?g.Q:'steel',1190,y,200,16);y+=16}g.tops.push({x:1190,y,w:60});g.spots.push({x:1112,y,room:40,h:200},{x:1268,y,room:40,h:200});towerOf(g,975,116,1+(g.lv>4));towerOf(g,1405,116,1+(g.lv>3))},
  // the pharaohs had fewer flamingos
  ziggurat(g){const{a,r}=g,R=g.lv>4?4:3,s=58,M=[...new Set(['crate','fur','ice','jelly','hay','cooler',g.P==='wood'?'cheddar':'candy'])];for(let i=0;i<R;i++){const n=(R-i)*2-1;for(let k=0;k<n;k++){const T=take(r,M);a.b(T,1190+(k-(n-1)/2)*(s+2),i*s,s,s)}if(i<R-1)for(const d of[-1,1])g.spots.push({x:1190+d*(n-1)/2*(s+2),y:(i+1)*s,room:50,h:200})}g.tops.push({x:1190,y:R*s,w:58});g.spots.push({x:935-(R>3?20:0),y:0,room:60,h:200},{x:1470,y:0,room:60,h:200})}};
-function contraption(s,lv,seed){const N=study(s),r=rng(seed*7919);for(let i=0;i<3;i++)r();const names=Object.keys(CONTRAPTIONS),plan=names[Math.floor(r()*names.length)],K=Math.min(7,N.K+(lv>4)+(lv>6));
-  return{plan,K,build(a){const r=rng(seed+7),g={a,r,lv,P:N.post,Q:N.beam==='glass'||N.beam==='ice'||N.beam==='book'?'wood':N.beam,walls:wallsAt(lv),spots:[],tops:[],dangle:[],heap(x,y){const[k,w,h]=this.thing();a.b(k,x-50,y,w,h);const[q,u,v]=this.thing();a.b(q,x+50,y,u,v)},
+/* never the same sort of pile twice in a row, or three times in four. Trying again gets you the same one back */
+function freshPlan(s,names,u){if(mode!=='hunt'||!RUN||RUN.phase!=='play'||RUN.cur?.id!==s.id)return names[Math.floor(u*names.length)];const key=s.id+RUN.stop,had=RUN.piles??=[];let q=had.find(q=>q[0]===key);
+  if(!q){const L=names.filter(n=>!had.slice(-3).some(q=>q[1]===n));q=[key,L[Math.floor(u*L.length)]];had.push(q);if(had.length>4)had.shift()}return q[1]}
+/* and something out in front that changes how you have to throw */
+const TRICKY={
+ // a lookout, going up and down in the world. Mostly sideways
+ lookout(g){g.a.lift(792,150,104,30);g.a.k(g.kind(),792,170)},
+ // one got away
+ balloon(g){g.a.float(792,250,112);g.a.k(g.kind(),792,270,g.lv>5?'pru':null)},
+ // over it, or round it. Not through it
+ wall(g){g.a.b('concrete',800,0,46,120);g.a.b(g.lv>5?'steel':'ice',800,120,40,g.lv>8?96:64)},
+ // give it back
+ bouncer(g){g.a.bumper(800,150,78);if(g.lv>7)g.a.bumper(800,330,70)},
+ // somebody's left the air conditioning on
+ draught(g){g.a.fan(740,0,150,520,g.r()<.5?-.03:0,-.075)}};
+function tricky(g){if(g.lv<3||g.r()>.45+g.lv*.04)return null;const k=take(g.r,Object.keys(TRICKY));TRICKY[k](g);return k}
+function contraption(s,lv,seed){const N=study(s),r=rng(seed*7919);for(let i=0;i<3;i++)r();const names=Object.keys(CONTRAPTIONS),plan=freshPlan(s,names,r()),K=Math.min(9,N.K+(lv>3)+(lv>6)+(lv>9));
+  const o={plan,K,build(a){const r=rng(seed+7),g={a,r,lv,P:N.post,Q:N.beam==='glass'||N.beam==='ice'||N.beam==='book'?'wood':N.beam,walls:wallsAt(lv),spots:[],tops:[],dangle:[],heap(x,y){const[k,w,h]=this.thing();a.b(k,x-50,y,w,h);const[q,u,v]=this.thing();a.b(q,x+50,y,u,v)},
       thing(max=80){const L=[...N.C,...BOOMY.slice(0,5),['fur',58,46],['jelly',50,46],['tub',92,50],['goat',62,54],['flamingo',34,72]].filter(q=>q[2]<=max&&q[1]<=94);return take(r,L)}};
     CONTRAPTIONS[plan](g);
     // who lives where
     const S=g.spots.map(p=>({...p,o:r()})).sort((p,q)=>p.o-q.o),T=g.tops.sort((p,q)=>q.y-p.y);let k=0;const kind=()=>N.kinds[k%N.kinds.length]??k,who=(p,role)=>{a.k(kind(),p.x,p.y,role);k++};
     T.forEach((p,i)=>{if(i===0&&lv>2&&!g.dangle.length&&r()<.6){const[h,w,z]=take(r,HEAVY);if(w<=p.w+40)return a.b(h,p.x,p.y,w,z)}if(k<K-2){const role=lv>3&&r()<.6?take(r,p.w>=100?['kev','pru']:['pru']):null;return who(p,role)}const[q,w,h]=g.thing();a.b(q,p.x,p.y,w,h)});
     for(const p of S){if(k<K&&p.room>=40){who(p,p.y===0&&p.h>=200&&p.room>=80&&lv>3&&r()<.6?'zorb':null);continue}const[q,w,h]=g.thing(p.h-6);if(w<=p.room&&r()<.75)a.b(q,p.x,p.y,w,h)}
-    for(const[x,y]of g.dangle){const[h,w,z]=take(r,HEAVY),bottom=y+100,len=Math.max(40,GROUND-70-bottom-z);a.hang(h,x,GROUND-bottom-z-Math.min(len,170),Math.min(len,170),w,z)}}}}
+    g.kind=()=>N.kinds[k++%N.kinds.length]??k;g.r=rng(seed+31);o.tricky=tricky(g);
+    for(const[x,y]of g.dangle){const[h,w,z]=take(r,HEAVY),bottom=y+100,len=Math.max(40,GROUND-70-bottom-z);a.hang(h,x,GROUND-bottom-z-Math.min(len,170),Math.min(len,170),w,z)}}};return o}
 /* the camp as built, plus a floor nobody signed off */
 const FIXEDISH=new Set(['b','k','sub','shroom','fan','button','gate','net','jet','bumper','portal','well']),ROOMY=new Set(['float','hang','lift','ufo','mov','belt','screen','rv','ship','arm','gear']);
 function loftOf(s,lv,seed){const N=study(s);if(N.calls.some(([k])=>!FIXEDISH.has(k)&&!ROOMY.has(k)))return null;
@@ -120,7 +137,7 @@ function wilder(s){const lv=wildness(s),tw=twistOn(s.id),n=WINS[s.id]||0;if(lv<1
   const seed=hashOf(s.id)+n*173+(mode==='hunt'?LIFE.year*911+(RUN?.stop||0)*37:0)+(tw==='shh'?5:0),plain=study(s).calls.every(q=>q[0]==='b'||q[0]==='k');
   // the first time you see a place it's mostly how its owners built it, unless it's late in the week and they've stopped listening
   const wild=lv>=3&&(plain||n)||lv>=4||lv>1&&hashOf(s.id)%(5-lv)===0;let v=wild||n?null:loftOf(s,lv,seed);if(!v&&(wild||n||plain&&lv>=2))v=contraption(s,Math.max(lv,2),seed);if(!v)return variant(s);
-  const o={...s,plan:v.plan,lv,build:v.build};o.shots=v.plan==='loft'?s.shots+Math.ceil(v.up/2):Math.max(4,Math.round(3+v.K*.6+lv*.15)+({jenga:1,ziggurat:-1}[v.plan]||0));
+  const o={...s,plan:v.plan,lv,build:v.build};o.shots=v.plan==='loft'?s.shots+Math.ceil(v.up/2):Math.max(4,Math.round(4.7+v.K*.5-lv*.1)+({jenga:1,ziggurat:-1}[v.plan]||0));
   if(tw==='white'){o.storm=o.blind=true;o.shots++}if(tw==='float')o.g=s.g*.5;if(tw==='shh'){const f=o.build,side=hashOf(s.id)%2;o.shots++;o.build=a=>{f(a);a.sleep(side?842:1556)}}return o}
 
 /* ---------- What they're building with now ---------- */

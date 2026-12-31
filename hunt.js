@@ -48,7 +48,8 @@ function makeLeads(){const d=dayAt(RUN.stop),fresh=q=>q.filter(id=>!RUN.seen.inc
 function choose(l){RUN.cur={id:l.id,stray:l.stray,twist:l.twist};RUN.seen.push(l.id);RUN.leads=null;RUN.phase='play';save();$('pick').hidden=true;$('map').hidden=true;fadeTo(enter,.5)}
 /* called by the game */
 const twistOn=id=>mode==='hunt'&&RUN&&RUN.phase==='play'&&RUN.cur?.id===id?RUN.cur.twist:null;
-function huntLoad(){if(mode!=='hunt'||!RUN||!playing||S.id==='man')return;const e=(has('bag')?1:0)+(has('phil')?1:0)+(has('ranger')&&tries>1?1:0)+(has('fran')?1:0)+(RUN.extra||0)-(S.vet?0:Math.min(3,Math.floor(LIFE.year/2))),D=has('tina')?1:0;if(e+D)S={...S,shots:Math.max(3,S.shots+e+D),line:D?[DISCO,...S.line]:S.line};
+function huntLoad(){if(mode!=='hunt'||!RUN||!playing||S.id==='man')return;/* friends help, but two extra throws is plenty, and Tina's disco ball goes instead of your first throw, not as well as */
+  const e=Math.min(2,(has('bag')?1:0)+(has('phil')?1:0)+(has('fran')?1:0)+(RUN.extra||0))+(has('ranger')&&tries>1?1:0)-(S.vet?0:Math.min(3,Math.floor(LIFE.year/2))),D=has('tina')?1:0;if(e+D)S={...S,shots:Math.max(3,S.shots+e),line:D?[DISCO,...S.line]:S.line};
   if(has('sue')&&kills.length>3){const k=[...kills].sort((a,b)=>a.body.position.y-b.body.position.y)[0];Matter.Composite.remove(engine.world,k.body);kills=kills.filter(q=>q!==k);total=kills.length}}
 function huntWin(){if(mode!=='hunt'||!RUN||S.id==='man'||RUN.phase!=='play')return;const c=RUN.cur;RUN.extra=0;if(SECRET[c.id]&&!LIFE.found.includes(c.id)){LIFE.found.push(c.id);keepLife()}RUN.trail.push({id:c.id});RUN.fresh=[];
   const bring=id=>{if(RUN.items.includes(id)){letGo2(id);RUN.fresh.push('b:'+id)}else RUN.fresh.push(id);RUN.items.push(id);const A=store.get('stf-loot',[]);if(!A.includes(id)){A.push(id);store.set('stf-loot',A)}};bring(c.id);
