@@ -411,10 +411,10 @@ RUN=store.get('stf-run',null);if(RUN&&RUN.v!==2)RUN=null;RUN??=lastYears();for(c
 /* the gate. Never been: pick somebody, you're in. Been before: one button, and they're standing next to it. */
 const gateWho=(line,then)=>{$('blurb').textContent=line;$('starts').hidden=true;$('faces').replaceChildren(maker(()=>begin(then)));$('gate').classList.add('choosing');$('roam').hidden=!!RUN};
 if(!RUN||!WHO)gateWho(RUN?'Whose camp is this? Over 18s only.':'Who are you? Over 18s only.',RUN?resume:newRun);
-else{$('blurb').textContent='You again. You look well.';const q=document.createElement('canvas');q.width=440;q.height=600;q.className='hello';const c=q.getContext('2d');c.scale(2,2);me(c,110,292,1.75,.3,.4,RUN.items.length);$('faces').replaceChildren(q);
+else{$('blurb').textContent=veteran(burnsBeen())[3];$('faces').replaceChildren(whoYouAre());
   $('go').textContent=RUN.phase==='end'?'Next year':RUN.phase==='burn'?'Back to Burn Night':'Carry on: '+WEEK[dayAt(Math.min(RUN.stop,RUN.total-1))].toLowerCase().replace(/^./,m=>m.toUpperCase());$('fresh').hidden=RUN.phase==='end'}
 $('go').onclick=()=>begin(resume);$('swap').onclick=()=>gateWho('Be somebody else. The camp won\'t notice.',resume);$('roam').onclick=$('roam2').onclick=()=>begin(wander);
-$('fresh').onclick=e=>{const b=e.currentTarget;if((LIFE.year>1||RUN?.items.length>4)&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure? The whole camp goes';return}gateWho('Who\'s turning up this time?',newRun)};
+$('fresh').onclick=e=>{const b=e.currentTarget;if((LIFE.year>1||RUN?.items.length>4)&&!b.dataset.sure){b.dataset.sure=1;b.textContent=sureAlone();return}gateWho('Who\'s turning up this time?',newRun)};
 addEventListener('keydown',e=>{if(!playing||e.metaKey||e.ctrlKey||e.repeat)return;const k=e.key.toLowerCase();if(k==='m')return $('mute').click();if(!$('pick').hidden)return;if(scene){if(k===' '||k==='escape'||k==='enter'){e.preventDefault();nextScene()}return}if(k===' '){if(document.activeElement.tagName==='BUTTON')return;e.preventDefault();trick()}else if(k==='r')go(si);else if(k==='n')advance(si+1);else if(k==='v')openMap();else if(k==='escape')$('map').hidden=true;else if(k==='a')$('auto').click();});
 addEventListener('resize',resize);
 let last=0,acc=0;
