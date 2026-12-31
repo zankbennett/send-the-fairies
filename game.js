@@ -79,7 +79,7 @@ function load(n,again){
     gate(x,y0,w,h){fixed('gate',x,y0,w,h)},
     rampItem(type,i,d){const{x,y,w,ang}=rampAt,u=-w/2+d*.5+i*(d+1)+38,c=Math.cos(ang),s=Math.sin(ang),n=-(8+d/2);const o=box(type,0,0,d,d);Body.setPosition(o.body,{x:x+u*c-n*s,y:y+u*s+n*c})}
   });
-  total=kills.length;Events.on(engine,'collisionStart',e=>{for(const p of e.pairs){const a=p.bodyA.parent,b=p.bodyB.parent;touch(a,b,p);touch(b,a,p)}});
+  S.begin?.();total=kills.length;Events.on(engine,'collisionStart',e=>{for(const p of e.pairs){const a=p.bodyA.parent,b=p.bodyB.parent;touch(a,b,p);touch(b,a,p)}});
   $('next').classList.remove('hot');if(!Sound.quiet){Sound.layers(0);huntLoad();meetThem()}
 }
 function touch(me,ot,p){
@@ -124,9 +124,11 @@ function press(o){Sound.fx('ding');ring(o.body.position.x,o.body.position.y,120,
   if(o.act==='disco')each('disco');if(o.act==='boom')each('boomer');if(o.act==='drop')for(const b of blocks)if(b.rope&&b.type!=='wreck')snap(b);
   if(o.act==='open')for(const b of[...blocks])if(b.type==='gate'){b.dead=true;Composite.remove(engine.world,b.body);blocks=blocks.filter(q=>q!==b);puff(b.body.position.x,b.body.position.y,8)}
   say(o.body.position.x,o.body.position.y-50,line1('button'),1.8)}
+/* everybody who has turned up so far. Some of them are still in a plane */
+const here=()=>{const a=kills.filter(k=>!k.wait);return a.length?a:kills};
 /* If you can't see them you can't aim at them, so anybody who leaves the picture has been got, there and then, however many lives they had.
    The same goes for landing in your own camp, behind the sling. Up is different: they usually come back down, so give them a moment */
-function gone(k){const{x,y}=k.body.position;k.up=y<V.y0+20?(k.up||0)+1:0;return!(x>SLING.x+50&&x<V.x1-20&&y<GROUND+60)||k.up>50}
+function gone(k){if(k.wait)return false;const{x,y}=k.body.position;k.up=y<V.y0+20?(k.up||0)+1:0;return!(x>SLING.x+50&&x<V.x1-20&&y<GROUND+60)||k.up>50}
 function convert(k){if(k.dead||k.safe>ticks)return;if(k.lives>1){k.lives--;k.safe=ticks+45;k.down=0;const p=k.body.position;later.push(()=>{Sound.fx('yelp',k.kind);burst(p.x,p.y,20,['#23407a','#ff2a22','#fff'],6);say(p.x,p.y-90,pick(ODDBODS[k.role].hurt),1.8)});return}k.dead=true;hype=1;Sound.fx('yelp',k.kind);later.push(()=>{const p=k.body.position;Composite.remove(engine.world,k.body);kills=kills.filter(q=>q!==k);
   dancers.push({kind:k.kind,x:p.x,y:p.y,tx:560+(dancers.length*197)%900,t:0,move:Math.random()*8|0});say(p.x,p.y-60,line1('won'),2.6);burst(p.x,p.y,30,LED,7);Sound.fx('glitter');Sound.layers(Math.round((total-kills.length)/total*4));
   if(!kills.length&&state==='play'){state='build';if(!calm)slowmo=.9;dropIn=Sound.drop();Sound.fx('cheer')}})}
@@ -249,7 +251,7 @@ function step(){
   if(!ready&&!release&&(!active||active.dead||(active.landed&&time-active.hitAt>1)||active.age>8)){active=null;if(!spent)qi++;if(cur()!=null){ready=true;hop=1;spent=false}else spent=true}
   if(hop>0)hop=Math.max(0,hop-dt/.45);twang*=.93;
   const due=booms.filter(o=>o.at<=ticks);booms=booms.filter(o=>o.at>ticks);due.forEach(explode);
-  for(let i=0;i<2;i++){machinery((i+1)/2);forces();Engine.update(engine,1000/120)}
+  S.tick?.();for(let i=0;i<2;i++){machinery((i+1)/2);forces();Engine.update(engine,1000/120)}
   const q=later;later=[];q.forEach(f=>f());
   hype*=.97;
   for(const q of belts){q.now=q.speed*(q.rate?Math.sin(ticks/60*q.rate):1);q.run+=q.now;for(const o of[...blocks,...kills]){const b=o.body;if(!b.isStatic&&b.position.x>q.x0&&b.position.x<q.x1&&Math.abs(b.bounds.max.y-q.y)<7){const v=vel(b);Body.setVelocity(b,{x:v.x+(q.now-v.x)*.05,y:v.y})}}}
@@ -270,7 +272,7 @@ function step(){
   if(state==='build'&&(dropIn-=dt)<=0)theDrop();
   if(state==='party'){if(ticks%18===0)rockets.push({x:350+Math.random()*1100,y:GROUND,v:12+Math.random()*4,c:pick(LED),l:36+Math.random()*16});if(ticks%30===0)for(const x of[620,1000])for(let i=0;i<8;i++){flame(x,GROUND-20,5);if(parts.length)parts.at(-1).vy=-6-Math.random()*7}}
   for(const r of rockets){r.y-=r.v;r.l--;if(r.l<0)for(let i=0;i<40&&room();i++){const a=i/40*TAU,s=5+Math.random()*2;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.014,c:i%3?r.c:'#ffffff',s:3.5,g:.05})}}rockets=rockets.filter(r=>r.l>=0);
-  if(state==='play'&&time>grumbleAt&&kills.length&&(!active||active.landed)){if(bubbles.length){grumbleAt=time+1.5;return}grumbleAt=time+7+Math.random()*4;const k=pick(kills);say(k.body.position.x,k.body.position.y-120,moan(k),2.4)}
+  if(state==='play'&&time>grumbleAt&&kills.length&&(!active||active.landed)){if(bubbles.length){grumbleAt=time+1.5;return}grumbleAt=time+7+Math.random()*4;const k=pick(here());say(k.body.position.x,k.body.position.y-120,moan(k),2.4)}
   if(state==='play'&&spent&&kills.length){lostT+=dt;const fire=blocks.some(b=>b.burn),busy=fire||booms.length||flyers.some(canTrick)||blocks.some(b=>!b.body.isStatic&&!b.rope&&Math.hypot(vel(b.body).x,vel(b.body).y)>.6);if((lostT>1.6&&!busy)||lostT>(fire?9:5))lose()}
   if(state==='lost'){lostT+=dt;if(auto&&lostT>(tries>1?6:3.6)&&!trans&&$('map').hidden)fadeTo(()=>go(si,true),.9)}
   if(state==='party'){partyT+=dt;if(dancers.length&&partyT>chatAt){chatAt=partyT+2.3;const d=pick(dancers);say(d.tx,(chatAt/2.3|0)%2?690:636,line1('party'),2.6)}if(!shown&&!closeup&&partyT>(S.id==='man'?18.5:4.7)){shown=true;shownAt=partyT}if(S.id==='man')manParty(dt);if(auto&&shown&&partyT>shownAt+(mode==='hunt'?2.7:4.9)&&!trans&&$('map').hidden)fadeTo(()=>advance(si+1),S.id==='man'?3:1.6)}
@@ -282,7 +284,7 @@ function step(){
 
 /* ---------- Winning, losing, moving on ---------- */
 function show(title,sub,{btn,ttl=0}={}){$('msgT').textContent=title;$('msgS').textContent=sub;$('again').hidden=!btn;if(btn)$('again').textContent=btn;$('msg').classList.add('on');msgT=ttl;$('skip').hidden=!(state==='lost'&&tries>1)}
-function lose(T,U){state='lost';lostT=0;Sound.fx('womp');const n=kills.length;show(T||line1('lose'),U||(n===1?'One buzzkill is still sober. ':n+' buzzkills are still sober. ')+line1('loseSub'),{btn:auto?'':line1('again')});$('reset').classList.add('hot');const k=pick(kills);say(k.body.position.x,k.body.position.y-120,moan(k),3)}
+function lose(T,U){state='lost';lostT=0;Sound.fx('womp');const n=kills.length;show(T||line1('lose'),U||(n===1?'One buzzkill is still sober. ':n+' buzzkills are still sober. ')+line1('loseSub'),{btn:auto?'':line1('again')});$('reset').classList.add('hot');const k=pick(here());say(k.body.position.x,k.body.position.y-120,moan(k),3)}
 function fadeTo(fn,out){trans={fn,out,t:0,done:false}}
 
 /* ---------- Drawing ---------- */
@@ -359,7 +361,7 @@ function draw(){
   const T=calm?time*.4:time;c.drawImage(still,V.x0,V.y0,V.x1-V.x0,V.y1-V.y0);Wx.back(c,V,T,still);c.save();A.live(c,V,T,beat,hot,state==='party');c.restore();c.save();TOUCH[S.art]?.(c,V,T,beat);folk(c,T,beat,S,si);c.restore();
   if(flyby&&!$('msg').classList.contains('on')){const y=flyby.y+Math.sin(time*2)*6,w=flyby.s.length*17.2+46,x=flyby.x;line(c,[[x-20,y],[x-70,y]],'#fff',2);c.fillStyle='#fffaf0';c.strokeStyle='#1b0a35';c.lineWidth=5;c.beginPath();c.moveTo(x-70,y-27);for(let i=0;i<=14;i++)c.lineTo(x-70-w*i/14,y-27+Math.sin(time*3+i*.8)*2);for(let i=14;i>=0;i--)c.lineTo(x-70-w*i/14,y+27+Math.sin(time*3+i*.8)*2);c.closePath();c.fill();c.stroke();c.fillStyle='#1b0a35';c.font='800 27px "Avenir Next",sans-serif';c.textAlign='center';c.fillText(flyby.s,x-70-w/2,y+10,w-26);c.save();c.translate(x,y);c.scale(.72,.72);if(flyby.k<4||flyby.k===8||flyby.k===16)c.rotate(Math.PI/2);proj(c,flyby.k,time,'fly',beat);c.restore()}c.fillStyle=S.dim;c.fillRect(V.x0,V.y0,V.x1-V.x0,GROUND-V.y0);sides(c,beat);for(const[x,r]of scorch){c.globalAlpha=.4;ell(c,x,GROUND+7,r,9,'#14060c');ell(c,x,GROUND+7,r*.6,5,'#0a0208')}c.globalAlpha=1;rigs(c,time);for(const b of blocks)if(!b.body.isStatic)contact(c,b);for(const k of kills)contact(c,k);
   pieces(c,time,beat);rays(c);Wx.front(c,V,T);
-  if(state!=='party')for(const k of kills){const p=k.body.position;const under=kills.some(q=>{const o=q.body.position;return q!==k&&Math.abs(o.x-p.x)<62&&p.y-o.y>60&&p.y-o.y<175});aimHere(c,p.x,Math.max(V.y0+70,p.y-(under?50:72)-k.tall),time+k.kind*.4,clamp(1/V.s,1,1.6)*(under?.55:1))}
+  if(state!=='party')for(const k of kills){if(k.wait||k.high)continue;const p=k.body.position;const under=kills.some(q=>{const o=q.body.position;return q!==k&&Math.abs(o.x-p.x)<62&&p.y-o.y>60&&p.y-o.y<175});aimHere(c,p.x,Math.max(V.y0+70,p.y-(under?50:72)-k.tall),time+k.kind*.4,clamp(1/V.s,1,1.6)*(under?.55:1))}
   if(pool){const{x0,x1,y}=pool;c.fillStyle='#22b8d8b0';c.beginPath();c.moveTo(x0,GROUND);c.lineTo(x0,y);for(let x=x0;x<=x1;x+=11)c.lineTo(x,y+Math.sin(x*.05+time*3)*4);c.lineTo(x1,GROUND);c.fill();c.strokeStyle='#e4fdff';c.lineWidth=4;c.beginPath();for(let x=x0;x<=x1;x+=11)c.lineTo(x,y+Math.sin(x*.05+time*3)*4);c.stroke()}
   if(S.storm){const q=S.blind?state==='play'?clamp(.62-Math.sin(time*.8+1)*.72,.16,.985):.12:clamp(Math.sin(time*.75)*1.5-.25,0,.94);if(q>0){const g=c.createLinearGradient(430,0,860,0);g.addColorStop(0,'#fff7ea00');g.addColorStop(1,'#fff7ea');c.globalAlpha=q;c.fillStyle=g;c.fillRect(430,V.y0,V.x1-430,V.y1-V.y0);c.globalAlpha=1}}
   // you, watching, in whatever you're wearing by now
