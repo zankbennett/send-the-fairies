@@ -737,6 +737,22 @@ jokes('whomp',`
 launch|Ford the dust, drop the bass!
 launch|Mind the wagon wheel, incoming!
 grump|This covered wagon is shaking my kidneys.
+grump|You burnt down LAST year. I had ONE quiet night.
+grump|I filed a noise complaint. Then it caught fire. I felt bad.
+launch|Stop, drop the bass, and roll!
+launch|Give my love to JIMMY!
+won|It rose from the ashes. I can rise from this chair.
+party|To Wagon One! Gone too soon! Gone in nine minutes!
+party|Somebody tell Jimmy it's not on fire this time!
+signs|JIMMY LIVES
+signs|WAGON 1: 1 STAR, TOO WARM
+signs|DAYS SINCE LAST FIRE: 3
+sky|HAS ANYBODY CHECKED THE WAGON?
+arrive|Last year it burnt to the ground. This year it's got an extinguisher.
+arrive|Brand new wagon. Still smells of the old one.
+arrive|If you see smoke, it's probably on purpose.
+win|JIMMY LIVES
+lose|IT'S FINE. IT'S BEEN WORSE
 grump|The bass just rattled a spoke loose.
 grump|We are doing two miles an hour at 120 dB.
 grump|Nobody on the Oregon Trail had subwoofers.
