@@ -39,6 +39,8 @@ function makeLeads(){const d=dayAt(RUN.stop),fresh=q=>q.filter(id=>!RUN.seen.inc
   if(RUN.items.length>9)P=[...P,...had.slice(0,P.length<4?6:1)];if(P.length<4)P=[...P,...mix(POOLS.flat().filter(id=>!RUN.seen.includes(id))).slice(0,6)];if(P.length<4)P=[...P,...mix(POOLS.flat())];P=[...new Set(P)];
   // places you haven't been come up more, but nowhere is ever used up
   P=mix(P).sort((a,b)=>(WINS[a]||0)-(WINS[b]||0)).slice(0,Math.max(6,P.length*.75|0));const L=mix(P).slice(0,has('nana')||has('pam')?4:3).map(id=>({id,stray:null,twist:null}));
+  // these two have been next door to each other for years
+  const by={spankys:'glamcocks',glamcocks:'spankys'}[RUN.trail.at(-1)?.id];if(by&&!RUN.seen.includes(by)&&!L.some(l=>l.id===by))L[0].id=by;
   const S2=mix(Object.keys(STRAYS).filter(k=>!RUN.strays.includes(k)&&!((k==='tim'||k==='wanda')&&RUN.stop>16)&&(STRAYS[k].y||1)<=LIFE.year));mix(L).forEach((l,i)=>{if(S2.length&&Math.random()<(i?.2:.7)*(has('ian')||theme('stray')?1.6:1))l.stray=S2.pop()});
   if(RUN.stop>2&&Math.random()<.62){const l=pick(L.filter(l=>!NOTWIST.has(l.id)));if(l){const Z=Object.keys(TWISTS).filter(k=>k!==RUN.last&&!(k==='joy'&&starred(STAGES[idx(l.id)]))&&!(k==='white'&&STAGES[idx(l.id)].in));const th=themeOf(LIFE.year)?.t;l.twist=RUN.last=Z.includes(th)&&Math.random()<.6?th:pick(Z)}}
   // the door nobody mentions
