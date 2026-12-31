@@ -244,7 +244,7 @@ function machinery(h){const T=(ticks-1+h)/60;
   for(const o of blocks){if(o.turn)Body.setAngle(o.body,T*60*o.turn,true);if(o.home!=null)Body.setPosition(o.body,{x:o.home+Math.sin(T*o.rate+(o.ph||0))*o.sway,y:o.body.position.y},true);if(o.homeY!=null)Body.setPosition(o.body,{x:o.body.position.x,y:o.homeY+Math.sin(T*o.rate+(o.ph||0))*o.bob},true)}
   if(wheel){wheel.a=T*60*.0028;for(const o of wheel.seats){const a=o.a+wheel.a;Body.setPosition(o.body,{x:wheel.cx+Math.cos(a)*wheel.r,y:wheel.cy+Math.sin(a)*wheel.r},true)}}}
 function step(){
-  coachStep();const dt=1/60;if(scene){time+=dt;scene.t+=dt;if(scene.t>scene.d)nextScene();return}if(look>0)look-=dt;time+=dt;ticks++;wind=S.wind?Math.sin(time*.33)*(S.storm?.007:.004):0;
+  coachStep();const dt=1/60;if(scene){time+=dt;scene.t+=dt;INTERLUDES[scene.k].step?.(dt);if(scene&&scene.t>scene.d)nextScene();return}if(look>0)look-=dt;time+=dt;ticks++;wind=S.wind?Math.sin(time*.33)*(S.storm?.007:.004):0;
   for(const o of blocks){if(o.spin)Body.setAngularVelocity(o.body,o.spin);if(o.sq)o.sq=o.sq>.1?o.sq*.88:0}
   if(release){release.t++;const a=release.w*release.t;if(a>=Math.PI/2){const r=release;release=null;fire(r.vx,r.vy)}else{release.x=SLING.x+release.dx*Math.cos(a);release.y=SLING.y+release.dy*Math.cos(a)}} // the band is a spring: a quarter cosine to rest
   // next in line hops up once the last one has done her damage
@@ -399,7 +399,7 @@ function draw(){
 /* ---------- Input ---------- */
 const where=e=>({x:(e.clientX-V.ox)/V.s,y:(e.clientY-V.oy)/V.s}), near=p=>Math.hypot(p.x-SLING.x,p.y-SLING.y)<(COACH?120:80);
 function setPull(p){let dx=p.x-SLING.x,dy=p.y-SLING.y;const d=Math.hypot(dx,dy);if(d>MAXPULL){dx*=MAXPULL/d;dy*=MAXPULL/d}pull={x:SLING.x+dx,y:Math.min(SLING.y+dy,GROUND-30)}}
-cv.addEventListener('pointerdown',e=>{if(scene){if(scene.t>.7)nextScene();return}if(!playing||(trans&&!trans.done))return;if(look>0){look=Math.min(look,.5);return}if(closeup&&partyT>2.2){if(partyT>3&&partyT<6.1){if(partyT<4.2)closeup.b=closeup.a;closeup.said=2;partyT=6.1}return}const p=where(e);if(ready&&!hop&&!release&&near(p)){setPull(p);try{cv.setPointerCapture(e.pointerId)}catch{}}else if(!trick())poke(p)});
+cv.addEventListener('pointerdown',e=>{if(scene){const Q=INTERLUDES[scene.k];if(Q.plays)Q.press(e);else if(scene.t>.7)nextScene();return}if(!playing||(trans&&!trans.done))return;if(look>0){look=Math.min(look,.5);return}if(closeup&&partyT>2.2){if(partyT>3&&partyT<6.1){if(partyT<4.2)closeup.b=closeup.a;closeup.said=2;partyT=6.1}return}const p=where(e);if(ready&&!hop&&!release&&near(p)){setPull(p);try{cv.setPointerCapture(e.pointerId)}catch{}}else if(!trick())poke(p)});
 /* Nothing in the air? Then a click is a poke. Buzzkills complain, signs get swapped, everything else sparkles. */
 function poke(p){if(active&&!active.dead&&!active.landed)return;const k=kills.find(q=>Math.hypot(q.body.position.x-p.x,q.body.position.y-p.y)<44);if(k)return say(k.body.position.x,k.body.position.y-120,moan(k),2.4);
   if(p.y>815){S.signs[clamp(Math.floor((p.x-V.x0)/(V.x1-V.x0)*5),0,4)]=line1('signs');Sound.fx('pop');hype=Math.max(hype,.4);return}burst(p.x,p.y,9,LED,3);Sound.fx('pop')}
@@ -426,7 +426,7 @@ else{$('blurb').textContent=veteran(burnsBeen())[3];$('faces').replaceChildren(w
   $('go').textContent=RUN.phase==='end'?'Next year':RUN.phase==='burn'?'Back to Burn Night':'Carry on: '+WEEK[dayAt(Math.min(RUN.stop,RUN.total-1))].toLowerCase().replace(/^./,m=>m.toUpperCase());$('fresh').hidden=RUN.phase==='end'}
 $('go').onclick=()=>begin(resume);$('swap').onclick=()=>gateWho('Be somebody else. The camp won\'t notice.',resume);$('roam').onclick=$('roam2').onclick=()=>begin(wander);
 $('fresh').onclick=e=>{const b=e.currentTarget;if((LIFE.year>1||RUN?.items.length>4)&&!b.dataset.sure){b.dataset.sure=1;b.textContent=sureAlone();return}gateWho('Who\'s turning up this time?',newRun)};
-addEventListener('keydown',e=>{if(!playing||e.metaKey||e.ctrlKey||e.repeat)return;const k=e.key.toLowerCase();if(k==='m')return $('mute').click();if(!$('pick').hidden)return;if(scene){if(k===' '||k==='escape'||k==='enter'){e.preventDefault();nextScene()}return}if(k===' '){if(document.activeElement.tagName==='BUTTON')return;e.preventDefault();trick()}else if(k==='r')go(si);else if(k==='n')advance(si+1);else if(k==='v')openMap();else if(k==='escape')$('map').hidden=true;else if(k==='a')$('auto').click();});
+addEventListener('keydown',e=>{if(!playing||e.metaKey||e.ctrlKey||e.repeat)return;const k=e.key.toLowerCase();if(k==='m')return $('mute').click();if(!$('pick').hidden)return;if(scene){if(INTERLUDES[scene.k].plays)return;if(k===' '||k==='escape'||k==='enter'){e.preventDefault();nextScene()}return}if(k===' '){if(document.activeElement.tagName==='BUTTON')return;e.preventDefault();trick()}else if(k==='r')go(si);else if(k==='n')advance(si+1);else if(k==='v')openMap();else if(k==='escape')$('map').hidden=true;else if(k==='a')$('auto').click();});
 addEventListener('resize',resize);
 let last=0,acc=0;
 function frame(n){pace(n-last);const real=(n-last)/1000;if(slowmo>0)slowmo-=real;acc=Math.min(acc+real*(slowmo>0?.35:1),.1);last=n;while(acc>=1/60){step();acc-=1/60}draw();requestAnimationFrame(frame)}
