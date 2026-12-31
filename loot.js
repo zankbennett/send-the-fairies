@@ -32,7 +32,7 @@ bikepark|M|kicker|A jump, for bikes|It points at the neighbours. That's where th
 costume|B|runway|A rail of free clothes|You've given away nine coats. You're wearing the tenth.
 trap|B|mandala|A spinning thing to look at|Three people are under it. You don't know them.
 embers|F|ashes|A bucket of warm ashes|It's still going. You've put it in the tent. For the cosiness.
-rvparty|B|rv|An RV|Just for the toilet. And the shower. And the telly.
+rvparty|B|rv|An RV|Just for the toilet. And the shower. And the list you're now on.
 wings|B|wings|Nine-foot wings|You stand in front of them. That's the whole thing.
 chute|B|chute|Most of a parachute|It fell out of the sky. That's called provision.
 bounce|M|tramp|A trampoline|Your insurance is a man called Clive who believes in you.
