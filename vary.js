@@ -7,7 +7,7 @@ const TWISTS={
  shh:{n:'SHHH',p:'There\'s a man asleep in there. Wake him and it\'s over.'},
  joy:{n:'MOVING TARGET',p:'They\'re on an art car and it isn\'t stopping.'},
  float:{n:'LOW GRAVITY',p:'Somebody took something and now everything floats.'}};
-const NOTWIST=new Set(['void','moon','cheese','cloud','sea','dust','white','book','office','temple','exodus']);
+const NOTWIST=new Set(['void','moon','cheese','cloud','sea','dust','white','book','office','temple','exodus','skydive']);
 const POSTS=new Set(['wood','charred','truss','ice','glass','column','gilt','concrete','candy','plank','book','bamboo']),FLAT=new Set('b k hang float sub shroom net screen gate button rv lift mov on jet fan seesaw ufo bumper'.split(' '));
 const BOOMY=[['speaker',56,60],['keg',46,46],['crate',48,48],['boomer',46,46],['disco',56,56],['potty',58,98]],notes=new Map();
 function study(s){let n=notes.get(s.id);if(n)return n;const calls=[];s.build(new Proxy({},{get:(_,k)=>(...a)=>{calls.push([k,a])}}));const B=calls.filter(q=>q[0]==='b').map(q=>q[1]),count=B.reduce((m,q)=>(m[q[0]]=(m[q[0]]||0)+1,m),{});
