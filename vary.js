@@ -33,7 +33,7 @@ function rebuild(s,n,plan){const N=study(s),r=rng(hashOf(s.id)+n*173);const name
 /* the same camp the other way round, with its walls made of something else */
 function flip(s,n){const N=study(s),X=N.calls.filter(q=>q[0]==='b'||q[0]==='k').map(q=>q[1][q[0]==='b'?1:1]),lo=Math.min(...X),hi=Math.max(...X),m=x=>lo+hi-x,sw={wood:'truss',truss:'wood',glass:'ice',ice:'glass'};
   const T={b:a=>[sw[a[0]]||a[0],m(a[1]),...a.slice(2)],k:a=>[a[0],m(a[1]),a[2]],hang:a=>[a[0],m(a[1]),...a.slice(2)],mov:a=>[a[0],m(a[1]),...a.slice(2)],fan:a=>[m(a[0]),a[1],a[2],a[3],-a[4],a[5]]};return{plan:'flip',build(a){for(const[k,q]of N.calls)a[k](...(T[k]?T[k](q):[m(q[0]),...q.slice(1)]))}}}
-function variant(s){if(s.id==='man')return s;const n=WINS[s.id]||0,tw=twistOn(s.id);let v=null;if(tw==='joy')v=rebuild(s,n,'joyride');else if(tw==='shh')v=rebuild(s,n+1,null);else if(n)v=n%3===2&&study(s).flat?flip(s,n):rebuild(s,n,null);if(!v&&!tw)return s;
+function variant(s){if(s.id==='man')return s;const n=WINS[s.id]||0,tw=twistOn(s.id);let v=null;if(tw==='joy')v=rebuild(s,n,'joyride');else if(tw==='shh')v=rebuild(s,n+1,null);else if(n)v=n%3===2&&!s.noflip&&study(s).flat?flip(s,n):rebuild(s,n,null);if(!v&&!tw)return s;
   const o={...s,shots:s.shots,plan:v?.plan};if(v){o.build=v.build;const e=EXTRA[v.plan]||0;o.shots=Math.max(3,Math.round((v.plan==='flip'?s.shots:3+Math.min(study(s).K,6)*.55)+e))}
   if(tw==='white'){o.storm=o.blind=true;o.shots++}if(tw==='float')o.g=s.g*.5;if(tw==='shh'){const f=o.build,side=hashOf(s.id)%2;o.shots++;o.build=a=>{f(a);a.sleep(side?842:1556)}}return o}
 const EXTRA={stairs:-2,chandeliers:-1,clouds:1,swing:1,pyramid:1,joyride:1};
