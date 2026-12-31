@@ -4,10 +4,10 @@ const DAYS={};
 {const plan=[
  ['SUNDAY: ONLY NINE HOURS IN LINE','airport:6 mart:4 gas:5 dust:7 greet:4 queue:5 camp:3 pave:7'],
  ['MONDAY: STILL HYDRATED','moth:7 brunch:5 yoga:4 street:4 roller:5 breath:3 pants:5 pets:4 limon:4 pool:4 cacao:5 coach:7 book:8'],
- ['TUESDAY: TUTUS, AND SOMEBODY\'S GOAT','tutu:5 slip:5 foam:5 bikes:6 rvparty:5 wings:4 chute:7 bounce:4 swing:5 selfie:6 bath:5 sk8:5 playground:5'],
- ['WEDNESDAY: LOST THE BIKES','warehouse:3 silent:3 bubbles:6 trinket:5 midway:8 candy:4 pony:4 whomp:5 ship:3 dome:9 bikepark:5 costume:5 thunder:5 jumbo:7 lost:4'],
+ ['TUESDAY: TUTUS, AND SOMEBODY\'S GOAT','tutu:5 slip:5 foam:5 bikes:6 rvparty:5 wings:4 chute:7 bounce:4 swing:5 selfie:6 bath:5 sk8:5 playground:5 spankys:7 glamcocks:6'],
+ ['WEDNESDAY: LOST THE BIKES','warehouse:3 silent:3 bubbles:6 trinket:5 midway:8 candy:4 pony:4 whomp:5 ship:3 dome:9 bikepark:5 costume:5 thunder:5 jumbo:7 opulent:7 lost:4'],
  ['THURSDAY: LOST THE GROUP','chomp:6 duck:4 orgy:3 slut:4 sheep:5 rope:4 talk:7 center:4 trap:5 hoa:7 distrikt:5 sushi:6 karaoke:4 medic:4 dark:5 embers:5 blinky:5 mud:6 train:5 roof:6'],
- ['FRIDAY: IS IT FRIDAY?','white:6 steam:7 pulpo:5 rheart:5 worrier:5 arcade:6 chapel:5 milehigh:5 cloud:6 ice:6 rich:5 bunker:4 moon:6 daft:7 spare:5'],
+ ['FRIDAY: IS IT FRIDAY?','white:6 steam:7 pulpo:5 rheart:5 worrier:5 arcade:6 chapel:5 milehigh:5 cloud:6 ice:6 rich:5 bunker:4 moon:6 daft:7 pinkmammoth:7 spare:5'],
  ['SATURDAY: BURN NIGHT','sunrise:4 cheese:6 mirror:7 words:6 better:5 sea:7 volcano:4 diplo:4 void:7 hearts:5 trash:10 man:4'],
  ['SUNDAY: THE QUIET BIT','temple:4'],
  ['MONDAY: EXODUS','exodus:3'],
