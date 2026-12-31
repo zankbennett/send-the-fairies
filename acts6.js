@@ -77,7 +77,7 @@ cheese:{still(c,v){sky(c,v,[[0,'#070418'],[.7,'#2b1458'],[1,'#6a3a8a']]);stars(c
 /* ---- The chase ---- */
 chomp:{still(c,v){sky(c,v,[[0,'#04030f'],[.7,'#160d3a'],[1,'#3c1a5a']]);stars(c,v,170,360);
    const M=(p)=>{line(c,p,'#2f4bff',13);line(c,p,'#0a0722',7)};for(const p of[[[330,150],[540,150],[540,240],[430,240],[430,330]],[[640,120],[640,250],[760,250]],[[330,420],[330,320]],[[540,330],[700,330],[700,430]],[[860,140],[1050,140],[1050,250]],[[860,240],[860,360],[980,360]],[[1160,110],[1160,300],[1290,300]],[[1270,130],[1420,130],[1420,230]],[[1420,330],[1530,330],[1530,140]],[[60,140],[220,140],[220,300]],[[60,260],[60,420]]])M(p);
-   hills(c,v,772,36,'#1a1040',301,260);playa(c,v,'#7d6a9a','#3f3260');sign(c,590,54,430,56,'THE GREAT GOBBLE','#ffd23e',INK,40);sign(c,590,116,330,26,'5 MPH. NO BRAKES. NO QUARTERS.','#fff',INK,15)},
+   hills(c,v,772,36,'#1a1040',301,260);playa(c,v,'#7d6a9a','#3f3260');sign(c,590,54,430,56,'PAC-MAN','#ffd23e',INK,40);sign(c,590,116,330,26,'5 MPH. NO BRAKES. NO QUARTERS.','#fff',INK,15)},
  live(c,v,t,b){for(let i=0;i<(v.x1-v.x0)/58;i++)circ(c,v.x0+20+i*58,474,5.5,'#ffe6c4');circ(c,590,474,13+Math.sin(t*6)*3,'#ffe6c4');
    // off she goes, then back the other way with the tables turned
    const T=30,u=t%T,W=v.x1-v.x0+1300,out=u<T/2,q=(u%(T/2))/(T/2),dir=out?1:-1,x=out?v.x0-650+q*W:v.x1+650-q*W,G=[['#ff2020','YOUR EX'],['#ffb0e4','RENT'],['#20f0ff','MONDAY'],['#ffb040','DAVE']];
@@ -110,7 +110,7 @@ STAGES.push(
  build(a){a.net(850,170);let y=fr(a,'truss',[930,1080],0,106);a.k(0,1005,0);a.b('toaster',965,y,72,58);a.k(8,1040,y);a.b('cooler',1180,0,64,50);a.b('toaster',1180,50,78,62);a.k(2,1180,112);y=fr(a,'speaker',[1290,1440],0,100,'truss',16,48);a.k(5,1365,0);a.b('disco',1365,y,56,56)}},
 {name:'Moon Cheese',art:'cheese',song:8,tr:3,g:.55,nocar:1,sky:9,dim:'#0a052018',crowd:'#5a3a1a',hat:'alien',line:[12,6,13,0,1],
  build(a){a.ufo(900,330,150,40);a.k(6,900,348);let y=fr(a,'cheddar',[1010,1160],0,100,'brie',30,40);a.k(9,1085,0);a.b('brie',1050,y,90,34);a.k(4,1050,y+34);a.k(0,1135,y);a.b('cheddar',1310,0,120,80);a.b('brie',1310,80,140,32);a.b('cheddar',1275,112,56,50);a.k(1,1340,112);a.k(3,1430,0)}},
-{name:'The Great Gobble',art:'chomp',song:9,tr:2,g:1,nocar:1,dim:'#0a061c30',crowd:'#1c1240',hat:'cat',line:[13,0,10,9,14],
+{name:'Pac-Man',art:'chomp',song:9,tr:2,g:1,nocar:1,dim:'#0a061c30',crowd:'#1c1240',hat:'cat',line:[13,0,10,9,14],
  build(a){for(const x of[880,930])a.b('pellet',x,0,44,44);a.b('pellet',905,40,44,44);let y=fr(a,'truss',[1010,1160],0,108);a.k(7,1085,0);for(const x of[1040,1086])a.b('pellet',x,y,44,44);a.k(1,1140,y);a.lift(1280,250,130,70);a.k(8,1280,270);y=fr(a,'truss',[1310,1450],0,108);a.k(4,1380,0);a.b('candy',1345,y,40,60);a.k(2,1410,y)}},
 {name:'Robot Heart: Get In The Heart',art:'hearts',song:2,tr:3,g:1,nocar:1,sky:9,dim:'#fff0e00c',crowd:'#5a2f5a',hat:'phone',line:[8,2,4,15,11],
  build(a){a.b('trunk',900,0,84,58);a.k(10,900,58);let y=fr(a,'speaker',[1000,1150],0,104,'truss',16,50);a.k(2,1075,0);a.b('wireheart',1040,y,104,94);a.k(9,1130,y);y=fr(a,'truss',[1260,1420],0,104);a.k(8,1340,0);a.b('trunk',1300,y,80,56);a.k(1,1300,y+56);a.b('wireheart',1390,y,96,88)}},
