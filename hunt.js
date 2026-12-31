@@ -39,6 +39,8 @@ function makeLeads(){const d=dayAt(RUN.stop),fresh=q=>q.filter(id=>!RUN.seen.inc
   if(RUN.items.length>9)P=[...P,...had.slice(0,P.length<4?6:1)];if(P.length<4)P=[...P,...mix(POOLS.flat().filter(id=>!RUN.seen.includes(id))).slice(0,6)];if(P.length<4)P=[...P,...mix(POOLS.flat())];P=[...new Set(P)];
   // places you haven't been come up more, but nowhere is ever used up
   P=mix(P).sort((a,b)=>(WINS[a]||0)-(WINS[b]||0)).slice(0,Math.max(6,P.length*.75|0));const L=mix(P).slice(0,has('nana')||has('pam')?4:3).map(id=>({id,stray:null,twist:null}));
+  // these two have been next door to each other for years
+  const by={spankys:'glamcocks',glamcocks:'spankys'}[RUN.trail.at(-1)?.id];if(by&&!RUN.seen.includes(by)&&!L.some(l=>l.id===by))L[0].id=by;
   const S2=mix(Object.keys(STRAYS).filter(k=>!RUN.strays.includes(k)&&!((k==='tim'||k==='wanda')&&RUN.stop>16)&&(STRAYS[k].y||1)<=LIFE.year));mix(L).forEach((l,i)=>{if(S2.length&&Math.random()<(i?.2:.7)*(has('ian')||theme('stray')?1.6:1))l.stray=S2.pop()});
   if(RUN.stop>2&&Math.random()<.62){const l=pick(L.filter(l=>!NOTWIST.has(l.id)));if(l){const Z=Object.keys(TWISTS).filter(k=>k!==RUN.last&&!(k==='joy'&&starred(STAGES[idx(l.id)]))&&!(k==='white'&&STAGES[idx(l.id)].in));const th=themeOf(LIFE.year)?.t;l.twist=RUN.last=Z.includes(th)&&Math.random()<.6?th:pick(Z)}}
   // the door nobody mentions
@@ -133,7 +135,8 @@ function horizon(c){if(S.in||NOMAN.has(S.art))return;const p=mode==='hunt'&&RUN?
 const arrive=()=>mode!=='hunt'||!RUN||S.id==='man'?null:[S.name,twistOn(S.id)?TWISTS[RUN.cur.twist].n+'. '+TWISTS[RUN.cur.twist].p:S.shots+' things to fling. '+(S.fresh.length?'New toy: '+LINEUP[S.fresh[0]].name+' '+LINEUP[S.fresh[0]].trick+'.':mouthOff()||line1('arrive'))];
 
 /* ---------- The map: a city, not a queue ---------- */
-const PLACE={};{const ids=mix2(POOLS.flat()),R=[[212,13],[284,16],[356,18],[428,20],[500,27]];let k=0;for(const[r,n]of R)for(let i=0;i<n&&k<ids.length;i++,k++){const a=(-9+i*(198/(n-1)))*Math.PI/180;PLACE[ids[k]]=[800+Math.cos(a)*r*1.27,300+Math.sin(a)*r]}for(;k<ids.length;k++)PLACE[ids[k]]=[120+(k%4)*46,840]}
+const PLACE={};{const ids=mix2(POOLS.flat()),R=[[212,13],[284,16],[356,18],[428,20],[500,33]];let k=0;for(const[r,n]of R)for(let i=0;i<n&&k<ids.length;i++,k++){const a=(-9+i*(198/(n-1)))*Math.PI/180;PLACE[ids[k]]=[800+Math.cos(a)*r*1.27,300+Math.sin(a)*r]}for(;k<ids.length;k++)PLACE[ids[k]]=[120+(k%4)*46,840]}
+{const[x,y]=PLACE.spankys,k=Object.keys(PLACE).filter(k=>k!=='spankys').sort((a,b)=>Math.hypot(PLACE[a][0]-x,PLACE[a][1]-y)-Math.hypot(PLACE[b][0]-x,PLACE[b][1]-y))[0];[PLACE[k],PLACE.glamcocks]=[PLACE.glamcocks,PLACE[k]]}
 function mix2(a){const r=rng(5);a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function cityMap(c){c.fillStyle='#e6cf9f';c.fillRect(0,0,1600,900);const r=rng(12);for(let i=0;i<120;i++){c.globalAlpha=.07;circ(c,r()*1600,r()*900,8+r()*40,'#a87a42')}c.globalAlpha=1;const I='#6b4426',W=(s,x,y,z=20,k=I,a=0)=>{c.save();c.translate(x,y);c.rotate(a);c.font='700 '+z+'px "Bradley Hand","Segoe Print","Comic Sans MS",cursive';c.textAlign='center';c.fillStyle=k;c.fillText(s,0,0);c.restore()};
   c.strokeStyle='#c9a468';for(const R of[212,284,356,428,500]){c.lineWidth=15;c.beginPath();c.ellipse(800,300,R*1.27,R,0,-.2,Math.PI+.2);c.stroke()}for(let i=0;i<=12;i++){const a=(-9+i*16.5)*Math.PI/180;line(c,[[800+Math.cos(a)*200*1.27,300+Math.sin(a)*200],[800+Math.cos(a)*512*1.27,300+Math.sin(a)*512]],'#c9a468',10)}
