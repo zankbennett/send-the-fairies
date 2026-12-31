@@ -402,23 +402,72 @@ lose|WALKING HOME IN PLATFORM BOOTS
 jokes('rvparty',`
 launch|Off the roof, you maniacs!
 launch|Mind the black water valve!
+launch|I'm with Kevin!
+launch|Plus one, coming through!
+launch|Check the list for MY ARSE!
+launch|I've come to ruin the carpet!
+launch|Shut the door behind me!
+launch|I'm the ice delivery!
 grump|The rental contract explicitly forbids roofs.
 grump|The air con is just blowing warm biscuits.
 grump|Someone flushed wet wipes in the black tank.
 grump|Our awning is now in another postcode.
+grump|Shoes off. Dust off. Actually, just off.
+grump|We're at capacity. It's me and a lamp.
+grump|You can come in when you've been lint rolled. Twice.
+grump|It's not exclusive. You're just not included.
+grump|I came to the desert to be indoors, thank you.
+grump|Do you know who I am? Kevin does.
+grump|Please don't breathe near the cream sofa.
+grump|That's sparkling ice. It's for looking at.
 won|Keep the deposit, crank the generator!
 won|Climb on the roof, I will pass the gin.
+won|There's an OUTSIDE? Since when?
+won|I've got dust on me! PUT MORE ON!
+won|Rip up the list! Sorry, Kevin!
+won|The sky is like a ceiling, but better!
+won|Somebody roll me in it like a doughnut!
+won|I was only cool because of the air con!
 party|The fridge only chills beer to lukewarm.
 party|Exhaust fumes really tie the lounge together.
 party|We taped the vents. The dust laughed.
+party|I queued an hour. It was four people and a dip.
+party|They gave me the tour. It was one step.
+party|She introduced me to the ice maker by name.
+party|Shades on indoors. He's been talking to a coat.
+party|I hoovered the desert once. It came back.
+party|Best night of my life. I held the door.
+party|They kept saying "vibe". I think it's the gas.
 signs|NO SHITTING IN THE RV
 signs|CLEANING FEE ALREADY MAXED
 signs|ROOF WEIGHT LIMIT: VIBES
+signs|I'M ON KEVIN'S LIST
+signs|DUST-FREE SINCE 4PM
+signs|PLUS ONE FOR HIRE
+signs|ASK TO SEE OUR ICE
+signs|QUEUE HERE FOR THE QUEUE
+signs|LET ME IN, I HAVE CRISPS
+signs|WIPE YOUR FEET. THEN LEAVE
 sky|RENTAL RETURN MONDAY: BRING A PRESSURE WASHER
+sky|EXCLUSIVE PARTY: 4 GUESTS, 1 SOFA, NO CHAT
+sky|AIR CON TOURS HOURLY. NO TOUCHING THE DIAL.
+sky|TONIGHT'S HEADLINER: A LARGE GENERATOR
+sky|YOU ARE NOT ON THE LIST. NICE PLANE THOUGH.
 arrive|Thirty feet of fibreglass losing its resale value.
 arrive|A mobile home that will never pass inspection again.
+arrive|The hottest party on the playa. Nineteen degrees, in fact.
+arrive|A velvet rope, in case the desert tries to get in.
+arrive|Four people inside, all hoping you'll knock.
+arrive|They came two hundred miles to sit in a lounge.
 win|DEPOSIT VAPORISED. PARTY ON
+win|THE LIST IS NOW EVERYBODY
+win|THE COOL PEOPLE HAVE GONE OUTSIDE
+win|ICE FOR THE MASSES
+win|DUST: ONE. CREAM CARPET: NIL
 lose|GENERATOR DEAD. WARM BEER ONLY
+lose|NOT TONIGHT, LADS
+lose|LINT ROLLED AND SENT HOME
+lose|KEVIN GOT IN. YOU DIDN'T
 `);
 jokes('wings',`
 launch|Photobomb from the heavens!

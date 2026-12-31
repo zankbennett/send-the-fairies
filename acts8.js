@@ -85,12 +85,7 @@ blinky:{still(c,v){desert(c,v,[[0,'#02020e'],[.7,'#0d0a30'],[1,'#3a1f5a']],'#0f0
   // a few things that were bikes once
   const q=v.x0-160+((t*36)%(v.x1-v.x0+500));c.save();c.translate(q,GROUND-120+Math.sin(t*2)*4);for(let i=0;i<9;i++){circ(c,-i*24,Math.sin(t*4+i)*12,17-i,LED[(i+Math.floor(b*2))%5]);glow(c,-i*24,Math.sin(t*4+i)*12,44,LED[i%5],.7)}for(const d of[-1,1])circ(c,6+0,-6+d*5,3.4,'#fff');c.restore();
   bub(c,cyc(t,4.2,['You can see me from space. Space has complained.','My batteries have batteries.','That pole? Forty feet. My wife says it is compensating.','It flashes when I am aroused. It is always flashing.','Low bridge? There are no bridges. That is why I live here.','I am lit in both senses and I cannot find my camp.']),590,290,17)}},
-rvparty:{still(c,v){desert(c,v,DUSK,'#7a3f72','#5a2c5c',70);playa(c,v,'#d6a68c','#7a5068');for(let i=0,x=v.x0+20;x<v.x1;x+=150,i++)rv(c,x,GROUND-2,.72,LED[(i+2)%5],1)},
- live(c,v,t,b){const j=Math.sin(t*9)*3;c.save();c.translate(590,GROUND);c.rotate(j*.004);rv(c,0,Math.min(0,-Math.abs(j)),2.15,'#7dffea',1);c.restore();txt(c,'IF IT\'S ROCKIN\', IT\'S KEVIN',576,GROUND-96,17,'#1a4a5a');for(const d of[-1,1])line(c,[[590+d*150,GROUND-222],[590+d*150,GROUND-300]],'#59606e',6);bulbs(c,440,GROUND-298,740,GROUND-298,b*2,16);sign(c,590,398,330,50,'RV PARTY','#d4285f','#fff',38);
-  for(let i=0;i<3;i++)burner(c,498+i*92,GROUND-224,.86,i+2,t,b);
-  // the awning, the hot tub that is a cooler, and the hose nobody discusses
-  for(let i=0;i<6;i++)poly(c,[[v.x0+10+i*40,560],[v.x0+50+i*40,560],[v.x0+44+i*40,592],[v.x0+4+i*40,592]],i%2?'#fff':'#ff7ac0');for(let i=0;i<3;i++)burner(c,v.x0+50+i*76,GROUND,.96,i,t,b,i===1?{top:SK[1],legs:'#ff5ac8'}:{});const q=Math.sin(t*2)*.5+.5;line(c,[[762,GROUND-40],[790,GROUND-10],[828,GROUND-6]],'#5a4a3a',10);circ(c,828,GROUND-6,5+q*3,'#7a5a3a');txt(c,'DO NOT',800,GROUND-34,13,'#fff');
-  bub(c,cyc(t,4.2,['The deposit is gone. Dance.','It sleeps six. It has never slept.','Who put a pineapple in the toilet?','Is it meant to lean? It is leaning. It is LEANING.','The generator has a better tan than me.','There are fourteen of us in the shower. No water. Vibes.','Cruise America? She cruised ME.']),590,340,17)}},
+rvparty:{still(c,v){desert(c,v,DUSK,'#7a3f72','#5a2c5c',70);playa(c,v,'#d6a68c','#7a5068');for(let i=0,x=v.x0+20;x<v.x1;x+=150,i++)rv(c,x,GROUND-2,.72,LED[(i+2)%5],1)},},
 words:{still(c,v){desert(c,v,DUSK,'#7a3f72','#5a2c5c',80);playa(c,v,'#e0b090','#7a5068');steelWord(c,'LOVE',590,GROUND+4,232,0,.6);},
  live(c,v,t,b){for(let i=0;i<16;i++){const q=(t*.05+i/16)%1,x=360+i*30+q*260,y=GROUND-120-q*560,f=Math.sin(t*8+i)*7;c.globalAlpha=1-q;line(c,[[x-12,y-f],[x,y],[x+12,y-f]],'#ffe2a8',4)}c.globalAlpha=1;
   burner(c,470,GROUND-160,.62,1,t,b*.5);burner(c,770,GROUND-168,.62,3,t,b*.5);for(const[x,n]of[[352,0],[824,2]])burner(c,x,GROUND,.8,n,t,b*.4);
@@ -99,7 +94,7 @@ Object.assign(VENUE_ART,V8);
 /* her words turn up in the distance elsewhere too */
 for(const[k,s,x,z]of[['dust','LOVE',560,96],['yoga','OM(G)',470,70],['camp','HAHA',560,96]]){const A=VENUE_ART[k],f=A.still;VENUE_ART[k]={...A,still(c,v){f.call(A,c,v);steelWord(c,s,x,GROUND+3,z)}}}
 for(const k in V8)TOUCH[k]=()=>{};
-TOUCH.limon=(c,v,t)=>critter(c,'goat',800,GROUND,1,t);TOUCH.center=(c,v,t)=>critter(c,'cat',690,GROUND,1,t);TOUCH.rvparty=(c,v,t)=>critter(c,'raccoon',700,GROUND,1,t);
+TOUCH.limon=(c,v,t)=>critter(c,'goat',800,GROUND,1,t);TOUCH.center=(c,v,t)=>critter(c,'cat',690,GROUND,1,t);
 /* and some of the traffic now has a very tall light on it */
 {const base=artCar;artCar=function(c,k,x,t,beat){if((k+Math.floor(t/47))%3===1){blinky(c,x-40,GROUND-3,1,k,t,beat,1,300+k*55);blinky(c,x+80,GROUND-3,1,k+2,t,beat,1,k%2?0:180);return}base(c,k,x,t,beat)}}
 STAGES.push(
@@ -328,3 +323,47 @@ PIECES.drum=(c,b,w,h,x,y)=>{const k=[...RUST,...ODD][(b.n*3+b.c)%10];rr(c,x,y,w,
 STAGES.push({name:'El Pulpo Mecanico',art:'pulpo',in:1,song:0,tr:-2,g:1,nocar:1,sky:9,dim:'#0a02060c',crowd:'#1a0a10',hat:'cat',line:[3,16,1,5,0],
  build(a){a.b('drum',890,0,52,68);a.k(3,890,68);let y=fr(a,'truss',[1000,1150],0,106);a.b('boomer',1036,0,44,56);a.k(13,1098,0);a.b('drum',1046,y,50,64);a.k(9,1112,y);a.b('drum',1252,0,52,68);a.b('drum',1312,0,52,68);a.b('wood',1282,68,160,16);a.k(5,1256,84);a.b('boomer',1318,84,42,52);y=fr(a,'truss',[1396,1506],0,100);a.k(0,1451,0)}});
 LINES.signs.push('BURN ME, OCTO-DADDY','EIGHT IS ENOUGH','I HEART PROPANE','HE WAVED AT ME. WITH FIRE.')}
+
+/* ---------- The RV party ----------
+   Four people, one ice maker and a doorman. The queue is dusty, the list has one name on it, and the name belongs to a raccoon. */
+{const COOL=['#fff','#ff9bd0','#7dffea','#d8ff3e','#c9b8ff'],DUSTED={skin:'#e6cba6',hair:'#b99a72',top:'#8f6f8a',legs:'#6a5a78'};
+const cool=(c,x,y,s,n,t,b,o={})=>{burner(c,x,y,s,n,t,b,{top:COOL[n%5],...o});shades(c,x,y-107*s,25*s)};
+const drink=w=>[[[-13,-82],[-22,-70],[-9,-62]],[[13,-82],[27,-76],[25,-96+w]]];
+const puff=(c,x,y,r,a,k='#e2c49c')=>{c.globalAlpha=Math.max(0,a);circ(c,x,y,r,k);circ(c,x+r*.8,y+r*.3,r*.7,k);circ(c,x-r*.8,y+r*.3,r*.65,k);c.globalAlpha=1};
+const pane=(c,x,y,w,h,k,f)=>{rr(c,x-4,y-4,w+8,h+8,8,INK);rr(c,x,y,w,h,5,k);c.save();c.beginPath();c.roundRect(x,y,w,h,5);c.clip();f();c.restore()};
+VENUE_ART.rvparty.live=(c,v,t,b,hot,party)=>{const T=party?partyT:0,j=Math.sin(t*(party?16:9))*(party?5:3),G=GROUND;
+  // the awning the staff are allowed to use
+  for(let i=0;i<6;i++)poly(c,[[v.x0+10+i*40,560],[v.x0+50+i*40,560],[v.x0+44+i*40,592],[v.x0+4+i*40,592]],i%2?'#fff':'#ff7ac0');for(let i=0;i<3;i++)burner(c,v.x0+50+i*76,G,.96,i,t,b,i===1?{top:SK[1],legs:'#ff5ac8'}:{});
+  c.save();c.translate(590,G);c.rotate(j*.004);c.translate(-590,-G+Math.min(0,-Math.abs(j)));
+  // the RV on the roof, and the RV on the roof of that
+  rv(c,706,576,.78,'#ffd23e',1);pane(c,646,506,104,23,'#ffe6a8',()=>{for(let i=0;i<4;i++){const x=661+i*25,y=521+Math.sin(b*Math.PI+i)*(party?3:0);circ(c,x,y,10,INK);circ(c,x,y,8.5,SK[i]);shades(c,x+2.5,y-1,17)}});sign(c,706,534,64,22,'VIP','#d4285f','#fff',17);
+  rv(c,706,494,.46,'#7dffea',1);sign(c,706,466,58,17,'VVIP','#7a4bd0','#fff',13);
+  cool(c,706,452,.52,2,t,b*.5,party?{...DUSTED}:{top:'#e8b93e',arms:drink(0)});poly(c,[[699,390],[697,378],[702,384],[706,376],[710,384],[715,378],[713,390]],'#ffd23e');
+  // the bus itself
+  rr(c,384,576,412,190,26,INK);rr(c,392,584,396,174,21,'#f3e6cf');rr(c,392,688,396,22,0,'#7dffea');txt(c,'IF IT\'S ROCKIN\', IT\'S KEVIN',534,704.5,14,'#1a4a5a');for(const d of[474,706]){circ(c,d,770,32,INK);circ(c,d,770,13,'#c3c8d6')}
+  // the ice maker, worshipped
+  pane(c,408,602,92,76,'#5a3f8a',()=>{glow(c,454,640,70,'#7dffea',1);for(let i=0;i<10;i++){const a=i*TAU/10+t*.4;poly(c,[[454,640],[454+Math.cos(a)*80,640+Math.sin(a)*80],[454+Math.cos(a+.24)*80,640+Math.sin(a+.24)*80]],'#ffffff2c')}rr(c,434,620,40,48,5,INK);rr(c,437,623,34,42,4,'#e9f7ff');rr(c,441,642,26,16,2,'#3aa6d8');txt(c,'ICE',454,637,14,'#1a4a5a');for(let i=0;i<4;i++)rr(c,443+i*6,650-(i%2)*4,5,5,1,'#fff');const u=Math.sin(t*1.6)*4;for(const d of[-1,1]){line(c,[[454+d*34,690],[454+d*30,662+u]],INK,19);line(c,[[454+d*34,690],[454+d*30,662+u]],d<0?'#ff9bd0':'#d8ff3e',15);circ(c,454+d*26,652+u,9,SK[d+2])}});
+  // the party: sunglasses on, eyes on the door
+  pane(c,514,602,112,76,party?'#ffb07a':'#8fdcf0',()=>{if(party)for(let i=0;i<3;i++){const x=534+i*36;adultAt(c,x,734-Math.abs(Math.sin(b*Math.PI+i))*8,.92,{...DUSTED,arms:[[[-13,-82],[-22,-90],[-18,-112]],[[13,-82],[22,-90],[18,-112]]]})}else for(let i=0;i<3;i++)cool(c,534+i*36,740,.92,i+1,t,b*.3,{arms:drink(i===1?Math.sin(t*2)*4:0),lx:2});if(!party)for(let i=0;i<3;i++){const x=557+i*36;poly(c,[[x-6,646],[x+6,646],[x,654]],'#fff')}});
+  pane(c,745,602,36,64,'#4a4a60',()=>line(c,[[750,660],[776,610]],'#ffffff44',7));
+  // the door, and the weather behind it
+  pane(c,640,606,58,162,party?'#ffcf8a':'#bff2ff',()=>{glow(c,669,680,110,party?'#ffb03e':'#7dffea',.8);if(!party)for(let i=0;i<6;i++){const q=(t*.25+i/6)%1;txt(c,'❄',650+(i*17)%42,612+q*150,14,'#3aa6d8')}});sign(c,669,612,72,22,party?'COME IN!':'COME IN! (NO)',party?'#12a866':'#d4285f','#fff',party?13:9.5);
+  rr(c,630,768,78,12,3,INK);rr(c,622,780,94,18,3,INK);rr(c,625,783,88,12,2,'#d4285f');c.restore();
+  for(const d of[393,614])line(c,[[d,578],[d,508]],'#59606e',6);bulbs(c,393,508,614,508,b*2,10);sign(c,505,398,250,48,party?'EVERYBODY IN':'THE RV PARTY',party?'#12a866':'#d4285f','#fff',29);
+  for(let i=0;i<3;i++)cool(c,482+i*50,576-Math.abs(j),.82,i+2,t,b);
+  const q=Math.sin(t*2)*.5+.5;line(c,[[775,G-40],[800,G-10],[828,G-6]],'#5a4a3a',10);circ(c,828,G-6,5+q*3,'#7a5a3a');
+  // Kevin. He is on the list. He is the list.
+  critter(c,'raccoon',669,768,1,t);sign(c,664,748,42,13,'KEVIN','#fff',INK,10);
+  if(!party){for(let i=0;i<4;i++){const u=(t*.35+i/4)%1;puff(c,660-u*70,770-u*24,7+u*12,.5*(1-u),'#e9fbff')}
+   // the hopefuls, the lint roller, the rope
+   for(let i=0;i<3;i++){const x=450+i*50;adultAt(c,x,G,.8,{...DUSTED,lx:2,oo:i===1,sad:i===0,bun:i===1,beard:i===2?9:0,arms:i===2?[[[-13,-82],[-27,-82],[-34,-94]],[[13,-82],[27,-86],[32,-100]]]:[[[-13,-82],[-20,-68],[-8,-58]],[[13,-82],[20,-68],[8,-58]]]});const u=(t*.3+i*.37)%1;puff(c,x-12+i*4,G-60+u*50,3+u*7,.6*(1-u))}
+   const l=Math.sin(t*3.4)*19;burner(c,608,G,.8,1,t,0,{top:'#fff',legs:INK,lx:-2,arms:[[[-13,-82],[-22,-68],[-30,-58+l*.6]],[[13,-82],[20,-66],[9,-56]]]});rr(c,541,G-68,17,48,3,'#8f7bff');line(c,[[584,G-46+l*.5],[566,G-45+l]],INK,6);rr(c,536,G-54+l,32,18,6,INK);rr(c,539,G-51+l,26,12,4,'#fff');for(let i=0;i<4;i++)circ(c,543+i*6,G-46+l+i%2*3,1.6,'#b8986f');
+   for(const x of[428,508,586]){line(c,[[x,G],[x,G-46]],INK,8);line(c,[[x,G],[x,G-46]],'#e8b93e',4.5);circ(c,x,G-48,6,INK);circ(c,x,G-48,4.4,'#ffd98a');ell(c,x,G,11,4,'#e8b93e')}
+   for(const[x,z]of[[428,508],[508,586]])for(const[k,w]of[[INK,9],['#d4143c',6]]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(x,G-42);c.quadraticCurveTo((x+z)/2,G-14,z,G-42);c.stroke()}}
+  // the doorman
+  const D=739;adultAt(c,D,G+2,1.02,{skin:SK[0],hair:HR[2],top:party?DUSTED.top:'#241a33',legs:'#241a33',sleeve:party?DUSTED.top:'#241a33',sad:!party,arms:party?[[[-15,-82],[-26,-92],[-20,-118+j]],[[15,-82],[26,-92],[20,-118-j]]]:[[[-15,-82],[-28,-60],[-23,-34]],[[15,-82],[28,-60],[23,-34]]]});shades(c,D,G-107,27);
+  if(!party){rr(c,D-21,G-76,42,53,4,INK);rr(c,D-18,G-73,36,47,2,'#fffaf0');rr(c,D-9,G-81,18,9,3,'#c3c8d6');txt(c,'THE LIST',D,G-60,7.5,'#d4285f');txt(c,'KEVIN',D,G-46,10.5,INK);for(let i=0;i<2;i++)line(c,[[D-13,G-38+i*7],[D+13,G-38+i*7]],'#d8ccd8',1.6)}
+  // the drop: the air con loses, and out they all come
+  else{for(let i=0;i<12;i++){const u=(t*.45+i/12)%1;puff(c,669+(i%2?1:-1)*u*(60+i*16),G-70-u*(20+i*9),12+u*34,.6*(1-u))}
+   for(let i=0;i<5;i++){const u=Math.min(1,(T-.3-i*.35)/.9);if(u<=0)continue;const x=669+([470,528,586,640,790][i]-669)*u,y=G+4-Math.sin(u*Math.PI)*130-(1-u)*36-(u===1?Math.abs(Math.sin((b+i*.3)*Math.PI))*10:0);c.save();c.translate(x,y);if(u<1){c.translate(0,-50);c.rotate((x<669?-1:1)*u*TAU);c.translate(0,50)}burner(c,0,0,.86,i,t,b,{...DUSTED,top:shade(['#ff9bd0','#7dffea','#d8ff3e','#a06bff','#ff7a3a'][i],-.25)});c.save();c.translate(0,-92);c.rotate(.28);shades(c,0,0,21);c.restore();c.restore();if(u===1&&T<4+i*.35)puff(c,x,G,16,.4)}}
+  bub(c,party?cyc(t,3,['There is dust in the ICE. I love it.','I have been OUTSIDE! Has anyone else seen this?','Kevin, put everyone on the list!','I took my sunglasses off. It is HUGE out here.']):cyc(t,4.2,['Come in, come in, get OUT of the dust! Not you.','We\'re not really a camp. We\'re more of a vibe.','And THIS is the air con. And this is it on low.','It\'s capped at four. We\'re at three and Kevin.','If you\'re not on the list, you can look at the list.','It sleeps six. It judges ninety.','That\'s not the generator. That\'s our headliner.','We don\'t do the dust. We\'ve seen photos of it.','Quick, shut the door! ...Is anyone else coming?','Behold: a cube. She makes them HERSELF.','The deposit is gone, but we do not discuss money.']),v.x0>200?590:560,338,16)}}
