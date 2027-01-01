@@ -1402,22 +1402,22 @@ win|ALL EIGHT ARMS ON FULL BLAST
 lose|OUT OF PROPANE, BACK TO FREEZING
 `);
 jokes('rheart',`
-launch|Drop the beat, it is nearly lunch!
+launch|Drop the beat, it is nearly breakfast!
 launch|Mind the feather headdress, duck!
-grump|Kindly step out of my golden-hour lighting.
-grump|It is still sunrise until I take off my fur.
+grump|Kindly step out of my LED lighting.
+grump|It is not dark. These are very good sunglasses.
 grump|This deep house requires a solemn nod only.
 grump|Do not spill warm lager on my kimono, please.
 won|Bin the solemn nod, let us actually dance!
-won|It is noon, I am fried, play a banger!
+won|It is 4 a.m., I am fried, play a banger!
 party|The bass is 118 BPM and my knees are gone.
-party|Thought it was dawn. Turned out to be brunch.
+party|Thought it was dawn. It was the heart.
 party|Everyone looks rich and mildly dehydrated.
-signs|SUNRISE CONTINUES UNTIL NOON
+signs|SUNGLASSES MANDATORY AFTER DARK
 signs|NOD SLOWLY OR LEAVE
 signs|VIP ROOF: FULL SINCE TUESDAY
-sky|NOTICE: THE SUN HAS BEEN UP FOR FOUR HOURS
-arrive|A double-decker bus, a red heart, and blistering noon.
+sky|NOTICE: THE HEART IS VISIBLE FROM SPACE AND BRUNCH
+arrive|A double-decker bus, and a heart you can see from Tuesday.
 arrive|Too cool to jump, too dehydrated to leave the bass.
 win|THE COOL KIDS LOST THEIR TROUSERS
 lose|FROZEN OUT BY THE FRONT ROW

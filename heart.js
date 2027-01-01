@@ -22,16 +22,29 @@ function heartCar(c,x,y,s,t,b,{heart:H=1,roof=1,people=1,arms=1,name='ROBOT HEAR
   if(people)for(let i=0;i<6;i++)fancy(c,-130+i*52,-211,.74,t,i,b+i*.2);
   if(H){line(c,[[0,-210],[0,-326]],INK,9);line(c,[[0,-210],[0,-326]],'#c3c8d6',4);c.save();c.translate(0,-440);c.scale(1+p*.04,1+p*.04);heartCage(c,112,b,p,t);c.restore()}
   txt(c,name,0,-38.5,11,'#fff');c.restore()}
-/* the big heart: a welded cage you can see the sky through. Bars bulge round it like ribs, hoops go across, lights go round the rim */
+/* the big heart: a welded cage you can see the sky through. Bars bulge round it like ribs, hoops go across, and every inch of it is LEDs */
+let LEDS=null;
+const RAMPS=[['#5a1028','#d41f4e','#ff6f92','#fff2ee'],['#54300c','#d98a1e','#ffcf6a','#fffbe8'],['#3a1560','#a03bdc','#ff8ae6','#fdf0ff'],['#123a5c','#2f9fd8','#8ff0ff','#ffffff']];
+/* about seven hundred tiny lights. Each has its own slow blink; a ripple goes out from the middle on every beat; and every few seconds
+   a new colour washes up from the point. Drawn eight fills at a time, so a phone doesn't notice */
+function leds(c,r,b,p,t){const q=r/15,X=a=>16*Math.sin(a)**3*q,Y=a=>-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*q*.92;
+  if(!LEDS||LEDS.r!==r){const R=rng(41),o=[],put=(x,y,z)=>o.push([x,y,z,R()*TAU,.9+R()*2.6,Math.hypot(x,y+r*.15)]),trail=(P,gap,z,ok)=>{let d=0;for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],l=Math.hypot(x1-x0,y1-y0);for(;d<l;d+=gap){const x=x0+(x1-x0)*d/l,y=y0+(y1-y0)*d/l;if(!ok||ok(x,y))put(x,y,z)}d-=l}},
+      loop=(k,m=1)=>Array.from({length:241},(_,i)=>{const a=i/240*TAU;return[X(a)*k*m,Y(a)*m+(1-m)*-r*.1]}),H=loop(1),inside=(x,y)=>{let n=0;for(let i=1;i<H.length;i++){const[a,e]=H[i-1],[f,g]=H[i];if((e>y)!==(g>y)&&x<(f-a)*(y-e)/(g-e)+a)n^=1}return n};
+    for(const m of[.955,1,1.045])trail(loop(1,m),4.4,1.15);for(const k of[.7,.21])trail(loop(k),5,1,inside);for(const h of[-.74,.1,.66])trail(Array.from({length:61},(_,i)=>{const u=i/60;return[(u*2-1)*r*1.1,h*r+2*u*(1-u)*12.8]}),5,1,inside);LEDS={r,o}}
+  const e=t/7,at=Math.floor(e),A=RAMPS[(at+3)%4],B=RAMPS[at%4],wash=r*1.2-Math.min(1,(e-at)*2.6)*r*2.5,path=[[],[],[],[],[],[],[],[]],rip=(b%1)*r*1.7,star=[];
+  for(const L of LEDS.o){const[x,y,z,f,w,d]=L,tw=Math.sin(t*w+f),n=.46+.2*Math.sin(d*.07-t*2)+tw*.24+Math.max(0,1-Math.abs(d-rip)/16)*.45*(1-b%1)+(tw>.9?(tw-.9)*6:0)+p*.08,lv=n>.92?3:n>.55?2:n>.26?1:0,edge=Math.abs(y-wash)<5;path[(y>wash?4:0)+(edge?3:lv)].push(L);if(tw>.95&&z>1&&f%.25<.075)star.push([x,y,(tw-.95)*20])}
+  path.forEach((P,i)=>{if(!P.length)return;const g=i%4;c.fillStyle=(i>3?B:A)[g];c.beginPath();for(const[x,y,z]of P){const s=z*(.78+g*.27);c.moveTo(x+s,y);c.arc(x,y,s,0,TAU)}c.fill()});
+  // the ones that catch your eye
+  for(const[x,y,k]of star){glow(c,x,y,5+9*k,B[2],.9*k);c.fillStyle='#fff';c.beginPath();for(const[u,v]of[[8*k,.7],[.7,8*k]]){c.moveTo(x-u,y);c.lineTo(x,y-v);c.lineTo(x+u,y);c.lineTo(x,y+v)}c.fill()}}
 function heartCage(c,r,b,p,t){const q=r/15,X=a=>16*Math.sin(a)**3*q,Y=a=>-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*q*.92,rim=k=>{c.beginPath();for(let i=0;i<=72;i++){const a=i/72*TAU;c.lineTo(X(a)*k,Y(a))}c.closePath()},bar=(w,k)=>{c.lineWidth=w;c.strokeStyle=k;c.stroke()};
-  c.lineJoin=c.lineCap='round';glow(c,0,0,r*1.9,'#ff2e5e',.34+p*.4);rim(1);c.fillStyle='#ff2e5e';c.globalAlpha=.16+p*.2;c.fill();c.globalAlpha=1;
+  c.lineJoin=c.lineCap='round';{const e=t/7,at=Math.floor(e),k=Math.min(1,(e-at)*2.6);glow(c,0,0,r*2.3,RAMPS[(at+3)%4][1],(.42+p*.2)*(1-k));glow(c,0,0,r*2.3,RAMPS[at%4][1],(.42+p*.2)*k)}rim(1);c.fillStyle='#2a0f3a';c.globalAlpha=.5;c.fill();c.fillStyle='#ff2e5e';c.globalAlpha=.1+p*.14;c.fill();c.globalAlpha=1;
   // the far side of the cage first, then the near side
-  const hoops=(dy,w,k)=>{c.save();rim(1);c.clip();for(const h of w?[-.55,-.2,.15,.5]:[-.74,.1,.66]){const y=h*r;c.beginPath();c.moveTo(-r*1.1,y);c.quadraticCurveTo(0,y+dy*3.2,r*1.1,y);if(w)bar(w,k);else{bar(5.5,INK);bar(2.7,'#e4e2ea')}}c.restore()};
+  const hoops=(dy,w,k)=>{c.save();rim(1);c.clip();for(const h of w?[-.55,-.2,.15,.5]:[-.74,.1,.66]){const y=h*r;c.beginPath();c.moveTo(-r*1.1,y);c.quadraticCurveTo(0,y+dy*3.2,r*1.1,y);if(w)bar(w,k);else{bar(5.5,INK);bar(2.7,'#6d6685')}}c.restore()};
   hoops(-5,3,'#8a3a58');c.save();rim(1);c.clip();for(const[x,y,w]of[[-r,r*.33,r*2],[-r*.36,r*.55,r*.72]]){rr(c,x,y,w,8,0,INK);rr(c,x,y+1.8,w,4,0,'#c3c8d6')}c.restore();
   for(const[n,x,y]of[[0,-.43,.33],[2,.43,.33],[1,0,.55]])heartGirl(c,x*r,y*r+1,r*.0066,n,t,b);
   hoops(4,0);
-  c.save();rim(1);c.clip();for(const k of[.7,.21]){rim(k);bar(5.5,INK);bar(2.7,'#e4e2ea')}c.restore();
-  rim(1);bar(14,INK);bar(8.5,'#d8d4cc');bar(3,'#fff');for(let i=0;i<20;i++){const a=(i+.5)/20*TAU,on=(i+Math.floor(b*2))%2;circ(c,X(a),Y(a),4.6,INK);circ(c,X(a),Y(a),3.4,on?'#fff':'#ff5c86')}}
+  c.save();rim(1);c.clip();for(const k of[.7,.21]){rim(k);bar(5.5,INK);bar(2.7,'#6d6685')}c.restore();
+  rim(1);bar(14,INK);bar(9.5,'#4d4760');bar(5,'#2b2540');leds(c,r,b,p,t)}
 /* the three in the heart. Nobody on the playa is dressed better and they all know it: white boots, braids to the hip, mirrored goggles.
    About 120 tall at s=1, y is the soles */
 function heartGirl(c,x,y,s,n,t,b){const K=['#ffc93a','#ff3f9c','#25c9b8'][n],K2=['#ff7a3a','#ffd23e','#ff7ab8'][n],S=[SK[2],SK[1],SK[3]][n],H=['#ff7ad0','#eef0f8','#5b3fd0'][n],LZ=['#7dffea','#ff7a1f','#ff3f9c'][n],hip=Math.sin(b*Math.PI+n*1.7)*5,up=Math.abs(Math.sin((b+n*.25)*Math.PI))*5,sw=Math.sin(t*4+n*2)*4,L=(p,k,w)=>{line(c,p,INK,w+3);line(c,p,k,w)};
